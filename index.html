@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6efe3">
+  <title>彰化吃兩天｜火車＋公車兩天一夜美食行程</title>
+  <meta name="description" content="從汐止搭台鐵到彰化，全程步行與公車的兩天一夜美食行程：彰化市爌肉飯與肉圓、溪湖羊肉爐、鹿港麵線糊與蚵仔煎、王功蚵嗲。含台鐵與公車班次、Google Maps 路線與必吃清單。">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #261a14;
+      --ink-2: #4b382c;
+      --muted: #8a7568;
+      --paper: #f6efe3;
+      --paper-2: #fbf7ef;
+      --card: #fffdf8;
+      --line: #e3d6c4;
+      --line-strong: #d3bfa6;
+      --brick: #a63d2f;
+      --brick-dark: #7e2a1f;
+      --amber: #d98a2b;
+      --leaf: #4f6b45;
+      --sea: #3d6b75;
+      --shadow: 0 18px 40px -30px rgb(60 40 20 / 55%);
+      --font-sans: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, sans-serif;
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "MingLiU", serif;
+      font-family: var(--font-sans);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--brick); }
+    button:focus-visible, a:focus-visible, input:focus-visible, label:focus-within { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .ic { width: 16px; height: 16px; flex: 0 0 auto; }
+    [hidden] { display: none !important; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(760px 420px at 82% -8%, rgb(217 138 43 / 20%), transparent 62%),
+        radial-gradient(640px 420px at -4% 106%, rgb(166 61 47 / 13%), transparent 58%),
+        var(--paper);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgb(120 90 60 / 5.5%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(120 90 60 / 5.5%) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent 88%);
+      mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent 88%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      width: min(100% - 48px, 1120px);
+      margin-inline: auto;
+      padding: 56px 0 52px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: 52px;
+      align-items: center;
+    }
+    .eyebrow { margin: 0 0 18px; color: var(--brick); font-size: 12px; font-weight: 800; letter-spacing: .2em; }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(46px, 7.4vw, 86px);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -.035em;
+    }
+    .hero h1 em { font-style: normal; color: var(--brick); white-space: nowrap; }
+    .lede { max-width: 44ch; margin: 24px 0 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.9; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+    .hero-chips li {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgb(255 253 248 / 78%);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+    .hero-chips li.primary { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    .hero-note { margin: 20px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .02em; }
+    .hero-map { transform: rotate(-2deg); filter: drop-shadow(0 30px 40px rgb(60 40 20 / 16%)); }
+    .hero-map svg { display: block; width: 100%; height: auto; }
+    .route-map text { font-family: var(--font-sans); }
+    .route { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 7 8; }
+    .route-1 { stroke: var(--brick); }
+    .route-2 { stroke: var(--sea); }
+    .route-back { stroke-dasharray: 3 7; opacity: .55; }
+    @media (prefers-reduced-motion: no-preference) {
+      .route { animation: dash 26s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -300; } }
+    }
+
+    .tabbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--line);
+      background: rgb(246 239 227 / 90%);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .tabbar-inner {
+      width: min(100% - 48px, 1120px);
+      margin-inline: auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+    .tabbar-inner::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      transition: background .18s ease, color .18s ease;
+    }
+    .tab:hover { background: rgb(255 253 248 / 70%); color: var(--ink); }
+    .tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+
+    main { width: min(100% - 48px, 1120px); margin-inline: auto; padding: 34px 0 90px; }
+
+    .overview {
+      position: relative;
+      overflow: hidden;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fffdf8 0%, #fbf2e3 100%);
+      box-shadow: var(--shadow);
+    }
+    .overview::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -90px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgb(217 138 43 / 18%), transparent 70%);
+      pointer-events: none;
+    }
+    .overview-head { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+    .overview-kicker { margin: 0 0 8px; color: var(--brick); font-size: 11.5px; font-weight: 800; letter-spacing: .14em; }
+    .overview h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(22px, 3vw, 29px); font-weight: 800; letter-spacing: -.01em; }
+    .overview-note { max-width: 62ch; margin: 12px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+    .route-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .route-btn:hover { background: var(--brick); transform: translateY(-1px); }
+    .route-btn .ic { width: 15px; height: 15px; }
+    .route-chips { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; margin: 20px 0 0; }
+    .route-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px 5px 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgb(255 253 248 / 90%);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: border-color .18s ease, color .18s ease;
+    }
+    .route-chip:hover { border-color: var(--brick); color: var(--brick); }
+    .route-chip b { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--paper); color: var(--brick); font-size: 10px; font-weight: 900; }
+    .route-arrow { color: var(--line-strong); font-size: 12px; }
+    .overview-stats { display: flex; flex-wrap: wrap; gap: 10px 0; margin: 22px 0 0; padding: 18px 0 0; border-top: 1px dashed var(--line); list-style: none; }
+    .overview-stats li { display: flex; flex-direction: column; gap: 2px; padding: 0 26px; border-left: 1px solid var(--line); }
+    .overview-stats li:first-child { padding-left: 0; border-left: 0; }
+    .overview-stats strong { font-family: var(--font-serif); font-size: 20px; font-weight: 800; color: var(--brick); }
+    .overview-stats span { color: var(--muted); font-size: 11.5px; font-weight: 700; }
+
+    .search-block { margin: 22px 0 0; }
+    .search-wrap { position: relative; display: block; }
+    .search-wrap .ic { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .search {
+      width: 100%;
+      height: 52px;
+      padding: 0 18px 0 46px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14.5px;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .search::placeholder { color: #a99586; }
+    .search:focus { outline: none; border-color: var(--brick); box-shadow: 0 0 0 4px rgb(166 61 47 / 12%); }
+    .count { margin: 10px 2px 0; color: var(--muted); font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
+
+    .entries { position: relative; display: grid; gap: 18px; margin-top: 16px; }
+    .entries::before {
+      content: "";
+      position: absolute;
+      left: 94px;
+      top: 28px;
+      bottom: 28px;
+      width: 2px;
+      background: linear-gradient(var(--line-strong) 0%, rgb(211 191 166 / 20%) 100%);
+    }
+    .stop { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 40px; animation: rise .4s ease both; }
+    .stop-time { text-align: right; padding-top: 18px; }
+    .stop-time .time { display: block; font-family: var(--font-serif); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+    .stop-time .stay { display: block; margin-top: 4px; color: var(--muted); font-size: 10.5px; font-weight: 700; }
+    .stop-card {
+      position: relative;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .stop-card::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border: 3px solid var(--accent, var(--brick));
+      border-radius: 50%;
+      background: var(--card);
+      box-shadow: 0 0 0 4px var(--paper);
+    }
+    .stop:hover .stop-card { transform: translateY(-2px); border-color: var(--line-strong); }
+    .accent-eat { --accent: var(--brick); }
+    .accent-sight { --accent: var(--leaf); }
+    .accent-stay { --accent: #8a5a2b; }
+    .accent-move { --accent: var(--sea); }
+    .stop-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .kind { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .kind .ic { width: 13px; height: 13px; }
+    .accent-eat .kind { background: #f7e7e2; color: var(--brick); }
+    .accent-sight .kind { background: #e9efe4; color: var(--leaf); }
+    .accent-stay .kind { background: #f3eadc; color: #8a5a2b; }
+    .accent-move .kind { background: #e4eef0; color: var(--sea); }
+    .stop h3 { margin: 0; font-family: var(--font-serif); font-size: 21px; font-weight: 800; line-height: 1.35; letter-spacing: -.01em; }
+    .stop-note { margin: 10px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.75; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin: 16px 0 0; }
+    .fact { min-width: 0; }
+    .fact:first-child { grid-column: 1 / -1; }
+    .fact dt { color: var(--muted); font-size: 10.5px; font-weight: 800; letter-spacing: .06em; }
+    .fact dd { margin: 3px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; overflow-wrap: anywhere; }
+    .stop-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 10.5px; font-weight: 700; }
+    .map-links { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: #f3e9d9;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .18s ease, color .18s ease;
+    }
+    .map-link:hover { background: var(--ink); color: var(--paper); }
+    .map-link .ic { width: 14px; height: 14px; }
+
+    .empty { margin-top: 16px; padding: 44px 24px; border: 1px dashed var(--line-strong); border-radius: 16px; background: rgb(255 253 248 / 60%); text-align: center; }
+    .empty h3 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 20px; }
+    .empty p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+    .view-head { max-width: 760px; margin: 0 0 26px; }
+    .view-kicker { margin: 0 0 8px; color: var(--brick); font-size: 11.5px; font-weight: 800; letter-spacing: .16em; }
+    .view-head h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -.02em; }
+    .view-head p { margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+
+    .progress { display: flex; align-items: center; gap: 16px; margin: 0 0 20px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .progress-track { flex: 1; height: 8px; border-radius: 999px; background: var(--paper); overflow: hidden; }
+    .progress-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--amber), var(--brick)); transition: width .35s ease; }
+    .progress p { margin: 0; color: var(--ink-2); font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .reset { border: 0; background: none; color: var(--muted); font-size: 12px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .check {
+      position: relative;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, opacity .18s ease;
+    }
+    .check:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .check input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .check-box { flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 1px; border: 1.5px solid var(--line-strong); border-radius: 7px; background: var(--paper-2); color: transparent; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+    .check-box .ic { width: 14px; height: 14px; }
+    .check input:checked + .check-box { border-color: var(--brick); background: var(--brick); color: #fff; }
+    .check-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .check-body strong { font-family: var(--font-serif); font-size: 17px; font-weight: 800; line-height: 1.3; }
+    .check-body span { color: var(--ink-2); font-size: 12.5px; font-weight: 700; }
+    .check-body .rating { color: var(--brick); font-size: 11.5px; }
+    .check-body em { color: var(--muted); font-size: 11.5px; font-style: normal; }
+    .check.done { opacity: .62; }
+    .check.done strong { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+    .subhead { margin: 34px 0 14px; font-family: var(--font-serif); font-size: 20px; font-weight: 800; }
+    .subhead:first-of-type { margin-top: 0; }
+    .stay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .stay-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .stay-card h4 { margin: 0; font-family: var(--font-serif); font-size: 18px; }
+    .stay-card .area { color: var(--brick); font-size: 11.5px; font-weight: 800; letter-spacing: .04em; }
+    .stay-card .price { color: var(--ink-2); font-size: 13px; font-weight: 800; }
+    .stay-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+    .stay-card .map-link { align-self: flex-start; margin-top: 6px; }
+    .tips { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .tips li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
+    .tips b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); color: var(--brick); font-size: 11px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .budget { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 13.5px; }
+    .budget th, .budget td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    .budget th { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; background: rgb(246 239 227 / 55%); }
+    .budget tr:last-child td { border-bottom: 0; }
+    .budget td:last-child { color: var(--ink-2); font-weight: 700; }
+    .budget .total td { background: #fbf2e3; color: var(--brick); font-weight: 900; }
+    .transit-table { min-width: 600px; }
+    .transit-table td:nth-child(3) { white-space: nowrap; }
+    .notes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .notes li { position: relative; padding: 11px 14px 11px 34px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink-2); font-size: 13px; line-height: 1.7; }
+    .notes li::before { content: ""; position: absolute; left: 14px; top: 18px; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+
+    footer { border-top: 1px solid var(--line); background: var(--paper-2); }
+    .footer-inner { width: min(100% - 48px, 1120px); margin-inline: auto; padding: 26px 0 34px; text-align: center; }
+    footer strong { display: block; font-family: var(--font-serif); font-size: 15px; letter-spacing: .04em; }
+    footer p { margin: 8px auto 0; max-width: 760px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 34px; padding: 44px 0 40px; }
+      .hero-map { max-width: 580px; margin-inline: auto; transform: rotate(-1.2deg); }
+    }
+    @media (max-width: 640px) {
+      .hero-inner, main, .tabbar-inner, .footer-inner { width: min(100% - 32px, 1120px); }
+      .hero-inner { padding-top: 36px; }
+      .hero h1 { font-size: clamp(42px, 13vw, 58px); }
+      .lede { font-size: 14.5px; }
+      .overview { padding: 20px; border-radius: 16px; }
+      .overview-stats { gap: 12px 0; }
+      .overview-stats li { padding: 0 16px; }
+      .overview-stats strong { font-size: 17px; }
+      .entries::before { display: none; }
+      .stop { grid-template-columns: 1fr; gap: 6px; }
+      .stop-time { display: flex; align-items: baseline; gap: 8px; padding: 0 4px; text-align: left; }
+      .stop-time .time { font-size: 17px; }
+      .stop-time .stay { margin: 0; }
+      .stop-card { padding: 17px; }
+      .stop-card::before { display: none; }
+      .stop h3 { font-size: 19px; }
+      .facts { grid-template-columns: 1fr; gap: 10px; }
+      .fact:first-child { grid-column: auto; }
+      .map-links { justify-content: flex-start; }
+      .progress { flex-wrap: wrap; gap: 10px 14px; }
+      .progress-track { flex-basis: 100%; order: 3; }
+      .check-grid { grid-template-columns: 1fr; }
+      .budget { min-width: 380px; }
+      .transit-table { min-width: 0; }
+      .transit-table thead { display: none; }
+      .transit-table, .transit-table tbody, .transit-table tr, .transit-table td { display: block; width: 100%; }
+      .transit-table tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+      .transit-table tr:last-child { border-bottom: 0; }
+      .transit-table td { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; padding: 4px 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
+      .transit-table td::before { content: attr(data-label); color: var(--muted); font-size: 11px; font-weight: 800; }
+      .transit-table td:first-child { color: var(--ink); font-weight: 800; }
+      .transit-table td:nth-child(3) { white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-bowl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 11a8 8 0 0 0 16 0Z"/><path d="M9 8c0-1.3.9-1.8.9-3M13.2 8c0-1.3.9-1.8.9-3"/><path d="M7 19h10"/>
+    </symbol>
+    <symbol id="i-oyster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20c-4.2 0-7-2.7-7-6.5C5 9 8.2 5.3 12 4c3.8 1.3 7 5 7 9.5 0 3.8-2.8 6.5-7 6.5Z"/><path d="M12 20V4M8.4 18.2 10.2 6M15.6 18.2 13.8 6"/>
+    </symbol>
+    <symbol id="i-temple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9h16M6 9v11h12V9M9 20v-6h6v6"/><path d="M5 9 7 5h10l2 4"/><path d="M3 20h18"/>
+    </symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="7.2" r="2.5"/><circle cx="16.6" cy="10.6" r="2.5"/><circle cx="14.8" cy="15.9" r="2.5"/><circle cx="9.2" cy="15.9" r="2.5"/><circle cx="7.4" cy="10.6" r="2.5"/>
+    </symbol>
+    <symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10h12M9 16.5 7 20M15 16.5 17 20M8 20h8"/><circle cx="9.5" cy="13" r=".7"/><circle cx="14.5" cy="13" r=".7"/>
+    </symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 19v-8h18v8M3 19v2M21 19v2M6 11V7h6v4M12 11V8h6v3"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+    </symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3Z"/><path d="M4 13H2M20 13h2M9 8c0-1.2.8-1.6.8-2.6M14 8c0-1.2.8-1.6.8-2.6"/>
+    </symbol>
+    <symbol id="i-ice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="3" width="8" height="13" rx="4"/><path d="M12 16v4.5M10 4v11M14 4v11"/>
+    </symbol>
+    <symbol id="i-path" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 20c0-3.5 3.5-4.5 3.5-8S6 8 6 5"/><path d="M4 20h6M14 20c0-3 3-4 3-7s-3-3.5-3-6"/><path d="M13 20h5"/>
+    </symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 15.5 5.8 9h12.4L20 15.5v3a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1H7.5v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3Z"/><path d="M6 15.5h12"/><circle cx="7.5" cy="17" r=".7"/><circle cx="16.5" cy="17" r=".7"/>
+    </symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 11h16M7 17.5V20m10-2.5V20M8.2 14h.1M15.7 14h.1"/>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 4h10l-1.2 16H8.2L7 4Z"/><path d="M7.5 9h9"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m4 12.5 5 5L20 6.5"/>
+    </symbol>
+    <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h12M3 12h8m-8 6h12M17 3l4 4-4 4"/>
+    </symbol>
+  </svg>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">CHANGHUA · 2 DAYS · TRAIN + BUS</p>
+        <h1>彰化，<br><em>吃兩天。</em></h1>
+        <p class="lede">05:50 汐止車站大廳集合，06:05 搭自強 103 到彰化，全程只靠雙腳與公車，只排吃、不排景點：第一天吃阿泉爌肉飯，搭 19 路到溪湖吃阿枝羊肉爐，13:36 的 6705 進鹿港，下午吃肉包、芋丸、粉粿冰，晚上吃品先蚵仔煎；第二天吃王罔麵線糊、第一市場水晶餃，搭 6708 到王功吃蚵仔炸，回彰化喝木瓜牛乳、吃肉圓，搭自強號回汐止。</p>
+        <ul class="hero-chips">
+          <li class="primary">2 天 1 夜</li>
+          <li>火車＋公車</li>
+          <li>4 個鄉鎮市</li>
+          <li>12 樣必吃</li>
+        </ul>
+        <p class="hero-note">台鐵與公車時刻查證 2026.11 · 出發前請再確認班次與營業時間</p>
+      </div>
+      <div class="hero-map" aria-hidden="true">
+        <svg class="route-map" viewBox="0 0 560 440" role="img" aria-label="彰化兩天一夜火車與公車路線示意圖">
+          <defs>
+            <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M40 0H0V40" fill="none" stroke="#d8c8b2" stroke-width="1" opacity=".35"/>
+            </pattern>
+          </defs>
+          <rect width="560" height="440" rx="26" fill="#fbf7ef" stroke="#e3d6c4"/>
+          <rect width="560" height="440" rx="26" fill="url(#map-grid)"/>
+          <g>
+            <rect x="392" y="24" width="140" height="30" rx="15" fill="#261a14"/>
+            <text x="462" y="44" text-anchor="middle" fill="#f6efe3" font-size="11.5" font-weight="700" letter-spacing="1.4">TRAIN + BUS</text>
+          </g>
+          <g font-size="12" font-weight="700" fill="#4b382c">
+            <line x1="30" y1="40" x2="58" y2="40" stroke="#a63d2f" stroke-width="3" stroke-dasharray="5 5"/>
+            <text x="66" y="44">DAY 1　汐止 → 彰化市 → 溪湖 → 鹿港</text>
+            <line x1="30" y1="62" x2="58" y2="62" stroke="#3d6b75" stroke-width="3" stroke-dasharray="5 5"/>
+            <text x="66" y="66">DAY 2　鹿港 → 王功 → 彰化 → 汐止</text>
+          </g>
+          <path class="route route-1" d="M420 80 C 380 120 330 150 290 190 C 230 215 160 190 120 140"/>
+          <path class="route route-2" d="M120 140 C 90 210 60 270 90 330"/>
+          <path class="route route-2 route-back" d="M90 330 C 180 390 340 300 420 80"/>
+          <g class="node node-1">
+            <circle cx="420" cy="80" r="14" fill="#fbf7ef" stroke="#a63d2f" stroke-width="3"/>
+            <circle cx="420" cy="80" r="5" fill="#a63d2f"/>
+            <text x="444" y="85" text-anchor="start" font-size="15" font-weight="800" fill="#261a14" paint-order="stroke" stroke="#fbf7ef" stroke-width="5">彰化市</text>
+          </g>
+          <g class="node node-1">
+            <circle cx="290" cy="190" r="14" fill="#fbf7ef" stroke="#a63d2f" stroke-width="3"/>
+            <circle cx="290" cy="190" r="5" fill="#a63d2f"/>
+            <text x="290" y="222" text-anchor="middle" font-size="15" font-weight="800" fill="#261a14" paint-order="stroke" stroke="#fbf7ef" stroke-width="5">溪湖</text>
+          </g>
+          <g class="node node-1">
+            <circle cx="120" cy="140" r="14" fill="#fbf7ef" stroke="#a63d2f" stroke-width="3"/>
+            <circle cx="120" cy="140" r="5" fill="#a63d2f"/>
+            <text x="120" y="116" text-anchor="middle" font-size="15" font-weight="800" fill="#261a14" paint-order="stroke" stroke="#fbf7ef" stroke-width="5">鹿港</text>
+          </g>
+          <g class="node node-2">
+            <circle cx="90" cy="330" r="14" fill="#fbf7ef" stroke="#3d6b75" stroke-width="3"/>
+            <circle cx="90" cy="330" r="5" fill="#3d6b75"/>
+            <text x="90" y="306" text-anchor="middle" font-size="15" font-weight="800" fill="#261a14" paint-order="stroke" stroke="#fbf7ef" stroke-width="5">王功</text>
+          </g>
+          <g font-size="11" font-weight="700" fill="#8a7568">
+            <text x="30" y="416">火車＋公車・全程步行</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="行程分頁">
+    <div class="tabbar-inner" id="tabs" role="tablist"></div>
+  </nav>
+
+  <main>
+    <section id="day-view" aria-label="每日行程">
+      <div id="overview"></div>
+      <div class="search-block">
+        <label class="search-wrap">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="search" id="search" type="search" placeholder="搜尋地點、小吃、時間或備註" autocomplete="off" aria-label="搜尋行程">
+        </label>
+        <p class="count" id="count"></p>
+      </div>
+      <div class="entries" id="entries" aria-live="polite"></div>
+      <div class="empty" id="empty" hidden>
+        <h3>沒有符合的行程</h3>
+        <p>換個地點或小吃名稱試試，例如「肉圓」、「蚵仔」或「鹿港」。</p>
+      </div>
+    </section>
+    <section id="food-view" aria-label="美食清單" hidden></section>
+    <section id="stay-view" aria-label="住宿與交通" hidden></section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>彰化吃兩天</strong>
+      <p>行程為示範規劃，營業時間、公休日、價格與交通資訊請以店家及官方公告為準。資料整理於 2026.11.24。頁面可離線瀏覽，Google Maps 連結需要網路。</p>
+    </div>
+  </footer>
+
+  <script>
+    const TABS = [
+      { id: "1", label: "第 1 天" },
+      { id: "2", label: "第 2 天" },
+      { id: "stay", label: "住宿・交通" },
+      { id: "food", label: "美食清單" }
+    ];
+
+    const DAYS = {
+      "1": {
+        kicker: "DAY 1 · 汐止 → 彰化市 → 溪湖 → 鹿港",
+        title: "從爌肉飯開始，一路吃進鹿港",
+        note: "清晨 05:50 汐止車站大廳集合，06:05 搭自強 103 到彰化，先吃阿泉爌肉飯；10:30 搭 19 路到溪湖吃阿枝羊肉爐，13:36 轉 6705 進鹿港。下午只吃阿振／老龍師肉包、素珠芋丸、源記粉粿冰、品先蚵仔煎，不排老街與寺廟。",
+        stats: [["13", "行程節點"], ["3 段", "火車／公車"], ["6", "吃點"]],
+        route: { origin: "汐止車站", destination: "鹿港永樂酒店" },
+        routeChips: ["汐止 → 彰化", "阿泉爌肉飯", "步行到彰化站", "19 路 → 溪湖", "阿枝羊肉爐", "步行回溪湖站", "6705 → 鹿港", "鹿港 check-in", "阿振／老龍師", "素珠芋丸", "源記粉粿冰", "品先蚵仔煎", "回飯店"],
+        stops: [
+          {
+            slug: "d1-train",
+            time: "05:50",
+            stay: "車程 3 小時 10 分",
+            kind: "台鐵",
+            accent: "move",
+            icon: "train",
+            title: "汐止 → 彰化",
+            note: "05:50 汐止車站大廳集合，05:55 進站；06:05 搭自強 103，09:15 到彰化。06:05 是 06:00 後第一班，車上補眠。",
+            tags: ["自強 103", "06:05 發車", "09:15 到"],
+            fields: [
+              ["集合", "05:50 汐止車站大廳，05:55 進站"],
+              ["車次", "自強 103（汐止 06:05 → 彰化 09:15）"],
+              ["票價", "約 NT$593／人"],
+              ["移動", "彰化站下車步行 8–10 分到阿泉爌肉飯"],
+              ["提醒", "06:05 是 06:00 後第一班，提前 10 分到月台"]
+            ],
+            maps: [
+              { label: "汐止車站", query: "汐止車站" },
+              { label: "彰化車站", query: "彰化車站" }
+            ]
+          },
+          {
+            slug: "d1-aquan",
+            time: "09:25",
+            stay: "40 分",
+            kind: "早餐",
+            accent: "eat",
+            icon: "bowl",
+            title: "阿泉爌肉飯",
+            note: "彰化早餐第一碗。爌肉軟嫩、醬汁鹹甜，配一碗白飯或麵線剛剛好；吃完步行到彰化客運彰化站。",
+            tags: ["爌肉飯", "彰化早餐", "Google 4.2★"],
+            fields: [
+              ["地址", "彰化市成功路216號"],
+              ["營業", "07:00–13:30（Google 顯示週五休，出發前再確認）"],
+              ["Google 評分", "4.2★（6,965 則，2026.11.24 查詢）"],
+              ["必點", "爌肉飯、腳筋飯、滷蛋、味噌湯"],
+              ["價位", "NT$80–120／人"],
+              ["移動", "彰化站步行 8–10 分；吃完步行 15–20 分到彰化客運彰化站"]
+            ],
+            maps: [{ label: "阿泉爌肉飯", query: "阿泉爌肉飯 彰化市成功路216號" }]
+          },
+          {
+            slug: "d1-walk",
+            time: "10:05",
+            stay: "步行 20 分",
+            kind: "步行",
+            accent: "move",
+            icon: "path",
+            title: "步行到彰化客運彰化站",
+            note: "不排景點，吃完直接走去搭 19 路。10:25 前到站，10:30 發車；錯過就要等 13:30。",
+            tags: ["步行 15–20 分", "10:30 19 路", "不排景點"],
+            fields: [
+              ["路線", "阿泉 → 成功路 → 中正路 → 彰化客運彰化站"],
+              ["距離", "約 1.2 km，步行 15–20 分"],
+              ["班次", "10:30 員林客運 19 路（12/1 起 10:35）"],
+              ["提醒", "錯過 10:30 下一班 13:30，溪湖行程會大 delay"]
+            ],
+            maps: [{ label: "彰化客運彰化站", query: "彰化客運彰化站" }]
+          },
+          {
+            slug: "d1-bus-xihu",
+            time: "10:30",
+            stay: "車程約 35 分",
+            kind: "公車",
+            accent: "move",
+            icon: "bus",
+            title: "19 路 → 溪湖",
+            note: "搭員林客運 19 路經國道 1 號到溪湖，車程約 35–40 分。11:05 左右到溪湖站，步行 15 分到阿枝羊肉爐。",
+            tags: ["19 路", "10:30 發車", "NT$48"],
+            fields: [
+              ["班次", "員林客運 19 路（彰化 → 二林，經國道 1 號）"],
+              ["時間", "10:30 彰化客運彰化站 → 約 11:05 溪湖站（12/1 起 10:35 發車）"],
+              ["票價", "NT$48／人（刷悠遊卡）"],
+              ["下車", "溪湖站下車，步行約 15 分到阿枝羊肉爐"],
+              ["提醒", "錯過 10:30 下一班 13:30"]
+            ],
+            maps: [{ label: "員林客運溪湖站", query: "員林客運溪湖站" }]
+          },
+          {
+            slug: "d1-azhi",
+            time: "11:20",
+            stay: "50 分",
+            kind: "午餐",
+            accent: "eat",
+            icon: "pot",
+            title: "阿枝羊肉爐",
+            note: "溪湖羊肉爐代表店。薑絲湯頭清甜，羊三層、炒羊肚和乾麵線都值得點；吃飽散步回溪湖站。",
+            tags: ["羊肉爐", "溪湖必吃", "Google 4.0★"],
+            fields: [
+              ["地址", "溪湖鎮忠溪路226號"],
+              ["營業", "10:30–20:00（週三休）"],
+              ["Google 評分", "4.0★（6,102 則，2026.11.24 查詢）"],
+              ["必點", "羊肉爐、羊三層、炒羊肚、乾麵線"],
+              ["價位", "NT$300–500／人"],
+              ["移動", "溪湖站步行約 15 分；吃完步行 20 分回溪湖站"],
+              ["備案", "阿秀羊肉爐（長青街19號，週一、二休）"]
+            ],
+            maps: [{ label: "阿枝羊肉店", query: "阿枝羊肉店 溪湖鎮忠溪路226號" }]
+          },
+          {
+            slug: "d1-walk-xihu",
+            time: "12:10",
+            stay: "步行＋候車 70 分",
+            kind: "步行・候車",
+            accent: "move",
+            icon: "path",
+            title: "步行回溪湖站・候車",
+            note: "吃飽走回溪湖站約 20 分，不排糖廠；13:20 前到站等 13:36 的 6705，錯過下一班 16:36。",
+            tags: ["步行 20 分", "13:36 6705", "不排糖廠"],
+            fields: [
+              ["路線", "阿枝 → 忠溪路 → 溪湖站"],
+              ["距離", "約 1.5 km，步行 20 分"],
+              ["候車", "13:20 前到溪湖站，13:36 發車"],
+              ["提醒", "錯過 13:36 下一班 16:36，鹿港行程會壓縮"]
+            ],
+            maps: [{ label: "員林客運溪湖站", query: "員林客運溪湖站" }]
+          },
+          {
+            slug: "d1-bus-lukang",
+            time: "13:36",
+            stay: "車程約 35 分",
+            kind: "公車",
+            accent: "move",
+            icon: "bus",
+            title: "6705 → 鹿港",
+            note: "員林客運 6705 溪湖 → 鹿港，約 14:10 到鹿港乘車處；下車步行 10 分到飯店 check-in。",
+            tags: ["6705", "13:36 發車", "約 NT$40"],
+            fields: [
+              ["班次", "員林客運 6705（溪湖 → 鹿港）"],
+              ["時間", "13:36 溪湖站 → 約 14:10 鹿港乘車處"],
+              ["票價", "約 NT$40／人"],
+              ["下車", "鹿港乘車處下車，步行約 10 分到飯店"],
+              ["提醒", "13:25 前到溪湖站；下一班 16:36"]
+            ],
+            maps: [{ label: "鹿港乘車處", query: "彰化客運鹿港乘車處" }]
+          },
+          {
+            slug: "d1-checkin",
+            time: "14:20",
+            stay: "入住 30 分",
+            kind: "住宿",
+            accent: "stay",
+            icon: "bed",
+            title: "鹿港 check-in・放行李",
+            note: "先到飯店放行李，輕裝出門吃下午場。住宿選項整理在「住宿・交通」分頁；隔天可寄放行李。",
+            tags: ["鹿港住宿", "放行李", "輕裝"],
+            fields: [
+              ["住宿", "永樂酒店／澄悅商旅（見住宿分頁）"],
+              ["房價", "雙人房約 NT$2,500–3,400 起"],
+              ["移動", "鹿港乘車處步行約 10 分"],
+              ["提醒", "隔天 07:30 退房，行李寄放飯店"]
+            ],
+            maps: [{ label: "鹿港永樂酒店", query: "鹿港永樂酒店" }]
+          },
+          {
+            slug: "d1-bao",
+            time: "15:00",
+            stay: "25 分",
+            kind: "小吃",
+            accent: "eat",
+            icon: "bowl",
+            title: "阿振肉包・老龍師肉包",
+            note: "鹿港兩大肉包對決：阿振皮 Q、老龍師皮薄餡香。各買一顆比較，別一次買太多，後面還有芋丸和粉粿冰。",
+            tags: ["肉包", "鹿港小吃", "Google 4.2／4.3★"],
+            fields: [
+              ["地址", "阿振：中山路71號；老龍師：三民路117號"],
+              ["營業", "阿振 09:00–19:00；老龍師 08:00–19:00（週一休）"],
+              ["Google 評分", "阿振 4.2★（7,502 則）／老龍師 4.3★（3,696 則）"],
+              ["必買", "阿振肉包、老龍師肉包／香菇肉包"],
+              ["價位", "NT$25–35／顆"],
+              ["移動", "飯店步行 5–8 分"]
+            ],
+            maps: [
+              { label: "阿振肉包", query: "阿振肉包 鹿港鎮中山路71號" },
+              { label: "老龍師肉包", query: "老龍師肉包 鹿港鎮三民路117號" }
+            ]
+          },
+          {
+            slug: "d1-yuyuan",
+            time: "15:40",
+            stay: "25 分",
+            kind: "小吃",
+            accent: "eat",
+            icon: "bowl",
+            title: "素珠芋丸",
+            note: "芋籤包肉燥，乾的湯的都好吃；現場吃一份，再外帶一份當點心。",
+            tags: ["芋丸", "鹿港小吃", "Google 4.2★"],
+            fields: [
+              ["地址", "鹿港鎮民生路68號"],
+              ["營業", "09:00–18:30（週二休）"],
+              ["Google 評分", "4.2★（1,077 則，2026.11.24 查詢）"],
+              ["必點", "芋丸湯、乾芋丸"],
+              ["價位", "NT$60–100／人"],
+              ["移動", "阿振步行 3–5 分"]
+            ],
+            maps: [{ label: "素珠芋丸", query: "素珠芋丸 鹿港鎮民生路68號" }]
+          },
+          {
+            slug: "d1-dessert",
+            time: "16:10",
+            stay: "25 分",
+            kind: "冰品",
+            accent: "eat",
+            icon: "ice",
+            title: "源記粉粿冰",
+            note: "第一市場內的傳統冰店，粉粿 Q 彈、糖水清爽；吃完慢慢往品先方向走，去吃蚵仔煎。",
+            tags: ["粉粿冰", "第一市場", "Google 4.3★"],
+            fields: [
+              ["地址", "鹿港鎮民族路198號（第一市場內）"],
+              ["營業", "08:30–17:30"],
+              ["Google 評分", "4.3★（2026.11.24 查詢）"],
+              ["必點", "粉粿冰、米苔目冰"],
+              ["價位", "NT$50–80／人"],
+              ["移動", "素珠步行 3–5 分；吃完步行 3–5 分到品先"]
+            ],
+            maps: [{ label: "源記粉粿冰", query: "源記粉粿冰 鹿港鎮民族路198號" }]
+          },
+          {
+            slug: "d1-dinner",
+            time: "17:00",
+            stay: "60 分",
+            kind: "晚餐",
+            accent: "eat",
+            icon: "oyster",
+            title: "品先蚵仔煎",
+            note: "鹿港評價最高的蚵仔煎之一，蚵仔飽滿、醬汁甜鹹；再點一盤蝦猴酥和蚵仔湯，就是鹿港晚餐。",
+            tags: ["蚵仔煎", "蝦猴酥", "Google 4.7★"],
+            fields: [
+              ["地址", "鹿港鎮後寮巷86號"],
+              ["營業", "10:00–18:00（週二休）"],
+              ["Google 評分", "4.7★（1,219 則，2026.11.24 查詢）"],
+              ["必點", "蚵仔煎、蝦猴酥、蚵仔湯"],
+              ["價位", "NT$200–300／人"],
+              ["備選", "阿道蚵仔煎 3.5★（376 則），08:00–20:20"],
+              ["移動", "源記步行 3–5 分；吃完步行 5–10 分回飯店"]
+            ],
+            maps: [
+              { label: "品先蚵仔煎", query: "品先蚵仔煎 鹿港鎮後寮巷86號" },
+              { label: "阿道蚵仔煎", query: "阿道蚵仔煎 鹿港鎮中山路436號" }
+            ]
+          },
+          {
+            slug: "d1-night",
+            time: "18:10",
+            stay: "自由",
+            kind: "休息",
+            accent: "stay",
+            icon: "bed",
+            title: "回飯店・早點休息",
+            note: "不排夜遊，回飯店洗澡休息。明天 07:30 退房、寄行李，07:45 吃王罔麵線糊。",
+            tags: ["早點休息", "不排夜遊", "明天 07:45 早餐"],
+            fields: [
+              ["路線", "品先 → 飯店，步行 5–10 分"],
+              ["提醒", "明天 07:30 退房、寄行李；07:45 王罔麵線糊"],
+              ["備註", "本行程只排吃，不排老街、天后宮、龍山寺"]
+            ],
+            maps: [{ label: "鹿港永樂酒店", query: "鹿港永樂酒店" }]
+          }
+        ]
+      },
+      "2": {
+        kicker: "DAY 2 · 鹿港 → 王功 → 彰化 → 汐止",
+        title: "市場早餐，中午王功蚵仔炸",
+        note: "07:30 退房寄行李，07:45 吃王罔麵線糊，08:25 漢彬水晶餃，09:00 蔡澤記；10:20 搭 6708 到王功吃蚵仔炸，13:10 回鹿港拿行李，14:20／14:45 搭 6900 回彰化，喝木瓜牛乳、吃阿璋肉圓，17:58 搭 138 回汐止。",
+        stats: [["11", "行程節點"], ["4 段", "公車／火車"], ["6", "吃點"]],
+        route: { origin: "鹿港永樂酒店", destination: "彰化火車站" },
+        routeChips: ["王罔麵線糊", "漢彬水晶餃", "蔡澤記", "6708 → 王功", "王功蚵仔炸", "6708 → 鹿港", "拿行李", "6900 → 彰化", "木瓜牛乳", "阿璋肉圓", "138 → 汐止"],
+        stops: [
+          {
+            slug: "d2-ongbong",
+            time: "07:45",
+            stay: "30 分",
+            kind: "早餐",
+            accent: "eat",
+            icon: "bowl",
+            title: "王罔麵線糊",
+            note: "鹿港人的早餐。麵線糊濃稠滑順，加一顆滷蛋或油條更飽；07:30 先退房、寄行李再走過來。",
+            tags: ["麵線糊", "鹿港早餐", "Google 4.2★"],
+            fields: [
+              ["地址", "鹿港鎮民族路268號"],
+              ["營業", "06:00–18:00"],
+              ["Google 評分", "4.2★（7,821 則，2026.11.24 查詢）"],
+              ["必點", "麵線糊、油條、滷蛋"],
+              ["價位", "NT$50–80／人"],
+              ["移動", "飯店步行 10–12 分"]
+            ],
+            maps: [{ label: "王罔麵線糊", query: "王罔麵線糊 鹿港鎮民族路268號" }]
+          },
+          {
+            slug: "d2-hanbin",
+            time: "08:25",
+            stay: "30 分",
+            kind: "市場小吃",
+            accent: "eat",
+            icon: "bowl",
+            title: "漢彬水晶餃",
+            note: "第一市場旁的老店，水晶餃皮 Q、肉餡香，湯頭清爽；只賣到 13:00，早點來。",
+            tags: ["水晶餃", "第一市場", "Google 4.4★"],
+            fields: [
+              ["地址", "鹿港鎮民族路189號"],
+              ["營業", "07:00–13:00（週三休）"],
+              ["Google 評分", "4.4★（864 則，2026.11.24 查詢）"],
+              ["必點", "水晶餃湯、綜合湯"],
+              ["價位", "NT$60–100／人"],
+              ["移動", "王罔步行 3–5 分"]
+            ],
+            maps: [{ label: "漢彬水晶餃", query: "漢彬水晶餃 鹿港鎮民族路189號" }]
+          },
+          {
+            slug: "d2-caizeji",
+            time: "09:00",
+            stay: "25 分",
+            kind: "市場小吃",
+            accent: "eat",
+            icon: "bowl",
+            title: "蔡澤記水晶餃",
+            note: "民族路上的百年老店，水晶餃和燕丸都值得試；若熟食還沒備妥，就外帶或跳過，前面漢彬已吃過。",
+            tags: ["水晶餃", "百年老店", "Google 4.4★"],
+            fields: [
+              ["地址", "鹿港鎮民族路196號"],
+              ["營業", "09:00–19:00（週五休）"],
+              ["Google 評分", "4.4★（241 則，2026.11.24 查詢）"],
+              ["必點", "水晶餃、燕丸"],
+              ["價位", "NT$60–100／人"],
+              ["移動", "漢彬步行 1–2 分；吃完步行 10 分到鹿港乘車處"]
+            ],
+            maps: [{ label: "蔡澤記", query: "蔡澤記 鹿港鎮民族路196號" }]
+          },
+          {
+            slug: "d2-bus-wanggong",
+            time: "10:20",
+            stay: "車程約 30 分",
+            kind: "公車",
+            accent: "move",
+            icon: "bus",
+            title: "6708 → 王功",
+            note: "搭員林客運 6708 到王功，約 10:50 到王功站；下車步行 3–5 分就是蚵仔炸街。",
+            tags: ["6708", "10:20 發車", "約 NT$30"],
+            fields: [
+              ["班次", "員林客運 6708（鹿港 → 王功）"],
+              ["時間", "10:20 鹿港乘車處 → 約 10:50 王功站"],
+              ["票價", "約 NT$30／人"],
+              ["下車", "王功站下車，步行 3–5 分到蚵仔炸街"],
+              ["回程", "13:10／14:25（14:25 僅假日，平日務必 13:10）"]
+            ],
+            maps: [{ label: "王功站", query: "王功站 彰化縣芳苑鄉" }]
+          },
+          {
+            slug: "d2-wanggong",
+            time: "11:00",
+            stay: "90 分",
+            kind: "午餐",
+            accent: "eat",
+            icon: "oyster",
+            title: "王功蚵仔炸",
+            note: "王功是珍珠蚵產地，蚵嗲現點現炸。只吃蚵仔炸，不排漁港、燈塔、福海宮；13:00 前回王功站。",
+            tags: ["蚵嗲", "珍珠蚵", "Google 4.3／4.6★"],
+            fields: [
+              ["地址", "巷仔內：仁愛巷3號；巧味：芳漢路王功段589號"],
+              ["營業", "巷仔內 10:30–16:30（週一休）；巧味 11:00–19:30（週二休）"],
+              ["Google 評分", "巷仔內 4.3★（4,805 則）／巧味 4.6★（883 則）／來來 4.0★（620 則）"],
+              ["必點", "蚵嗲、蚵仔湯、炒蚵螺"],
+              ["價位", "NT$200–300／人"],
+              ["移動", "王功站步行 3–5 分；13:00 前回王功站"]
+            ],
+            maps: [
+              { label: "巷仔內蚵仔炸", query: "王功巷仔內蚵仔炸 芳苑鄉仁愛巷3號" },
+              { label: "巧味蚵仔炸", query: "王功巧味蚵仔炸 芳苑鄉芳漢路王功段589號" }
+            ]
+          },
+          {
+            slug: "d2-bus-back",
+            time: "13:10",
+            stay: "車程約 30 分",
+            kind: "公車",
+            accent: "move",
+            icon: "bus",
+            title: "6708 → 鹿港",
+            note: "搭 13:10 的 6708 回鹿港，約 13:40 到；下一班 14:25 僅假日可行，平日會接不上 6900。",
+            tags: ["6708", "13:10 發車", "平日必搭"],
+            fields: [
+              ["班次", "員林客運 6708（王功 → 鹿港）"],
+              ["時間", "13:10 王功站 → 約 13:40 鹿港乘車處"],
+              ["票價", "約 NT$30／人"],
+              ["提醒", "下一班 14:25 僅假日可行；平日 14:45 後 6900 下一班 17:40，會錯過 138"]
+            ],
+            maps: [{ label: "鹿港乘車處", query: "彰化客運鹿港乘車處" }]
+          },
+          {
+            slug: "d2-luggage",
+            time: "13:50",
+            stay: "取行李 10 分",
+            kind: "整裝",
+            accent: "stay",
+            icon: "bag",
+            title: "回飯店拿行李",
+            note: "回飯店拿寄放的行李，上個洗手間；14:10 前回到鹿港乘車處，準備搭 6900。",
+            tags: ["取行李", "14:10 回乘車處", "6900"],
+            fields: [
+              ["住宿", "鹿港市區飯店（見住宿分頁）"],
+              ["移動", "鹿港乘車處步行約 10 分"],
+              ["時間", "14:10 前回乘車處"],
+              ["班次", "14:20（假日）／14:45（平日）6900"]
+            ],
+            maps: [{ label: "鹿港永樂酒店", query: "鹿港永樂酒店" }]
+          },
+          {
+            slug: "d2-bus-changhua",
+            time: "14:20／14:45",
+            stay: "車程約 45 分",
+            kind: "公車",
+            accent: "move",
+            icon: "bus",
+            title: "6900 → 彰化",
+            note: "彰化客運 6900 回彰化，約 15:05／15:30 到彰化客運彰化站；下車步行 5–8 分到木瓜牛乳。",
+            tags: ["6900", "14:20／14:45", "NT$44"],
+            fields: [
+              ["班次", "彰化客運 6900（鹿港 → 彰化）"],
+              ["時間", "14:20（假日）／14:45（平日）→ 約 15:05／15:30"],
+              ["票價", "NT$44／人"],
+              ["下車", "彰化客運彰化站下車，步行 5–8 分到木瓜牛乳"],
+              ["提醒", "平日錯過 14:45 下一班 17:40，會錯過 138"]
+            ],
+            maps: [{ label: "彰化客運彰化站", query: "彰化客運彰化站" }]
+          },
+          {
+            slug: "d2-papaya",
+            time: "15:15／15:40",
+            stay: "20 分",
+            kind: "飲料",
+            accent: "eat",
+            icon: "cup",
+            title: "彰化木瓜牛乳大王",
+            note: "彰化 60 年果汁老店，木瓜牛乳濃郁、酪梨牛乳也受歡迎；喝完步行 6 分到阿璋肉圓。",
+            tags: ["木瓜牛乳", "彰化老店", "Google 4.3★"],
+            fields: [
+              ["地址", "彰化市中華路37號"],
+              ["營業", "11:10–21:30（週四休）"],
+              ["Google 評分", "4.3★（5,770 則，2026.11.24 查詢）"],
+              ["必點", "木瓜牛乳、酪梨牛乳"],
+              ["價位", "NT$60–90／人"],
+              ["時間", "假日 15:15／平日 15:40 到"],
+              ["移動", "彰化站步行 5–8 分；喝完步行 6 分到阿璋"]
+            ],
+            maps: [{ label: "彰化木瓜牛乳大王", query: "彰化木瓜牛乳大王 彰化市中華路37號" }]
+          },
+          {
+            slug: "d2-azhang",
+            time: "15:45／16:10",
+            stay: "30 分",
+            kind: "小吃",
+            accent: "eat",
+            icon: "bowl",
+            title: "阿璋肉圓",
+            note: "彰化肉圓名店，Q 皮包筍丁肉餡，配龍髓湯；吃完步行 10–12 分到彰化車站，準備搭 138。",
+            tags: ["肉圓", "彰化必吃", "Google 4.2★"],
+            fields: [
+              ["地址", "彰化市長安街144號"],
+              ["營業", "09:30–22:30"],
+              ["Google 評分", "4.2★（約 1.7 萬則，2026.11.24 查詢）"],
+              ["必點", "肉圓、龍髓湯"],
+              ["價位", "NT$60–100／人"],
+              ["移動", "木瓜牛乳步行 6 分；吃完步行 10–12 分到彰化車站"]
+            ],
+            maps: [{ label: "阿璋肉圓", query: "阿璋肉圓 彰化市長安街144號" }]
+          },
+          {
+            slug: "d2-return",
+            time: "16:50",
+            stay: "候車約 1 小時",
+            kind: "台鐵",
+            accent: "move",
+            icon: "train",
+            title: "彰化 → 汐止",
+            note: "17:58 搭自強 138 回汐止，20:52 到；週日人多，建議先買票或提早進站。",
+            tags: ["自強 138", "17:58 發車", "20:52 到"],
+            fields: [
+              ["車次", "自強 138（彰化 17:58 → 汐止 20:52）"],
+              ["票價", "約 NT$593／人"],
+              ["移動", "阿璋步行 10–12 分到彰化車站"],
+              ["提醒", "週日人多先買票；也可搭 158（18:06 → 21:19）"]
+            ],
+            maps: [
+              { label: "彰化車站", query: "彰化車站" },
+              { label: "汐止車站", query: "汐止車站" }
+            ]
+          }
+        ]
+      }
+    };
+
+    const STAYS = [
+      {
+        name: "鹿港永樂酒店",
+        area: "鹿港市區・老街步行 5 分",
+        price: "雙人房約 NT$3,400 起",
+        note: "國際品牌，早餐有在地小吃；從鹿港乘車處步行約 10 分，全程搭車也方便。",
+        maps: "鹿港永樂酒店 彰化縣鹿港鎮三民路152號"
+      },
+      {
+        name: "澄悅商旅",
+        area: "鹿港市區・老街步行 15 分",
+        price: "雙人房約 NT$2,500 起",
+        note: "CP 值高，自助早餐有麵線糊、麵茶；離鹿港乘車處近。",
+        maps: "澄悅商旅 彰化縣鹿港鎮中正路510巷1號"
+      },
+      {
+        name: "宮后文旅",
+        area: "鹿港市區・老街步行 3 分",
+        price: "雙人房約 NT$2,800 起",
+        note: "地點方便，走出門就能吃小吃；房間數少，假日要早訂。",
+        maps: "宮后文旅 彰化縣鹿港鎮中山路"
+      },
+      {
+        name: "老街十三號",
+        area: "瑤林街・老街步行圈",
+        price: "雙人房約 NT$3,900 起",
+        note: "老屋改建，只有幾間房，適合想住進老街氛圍的人。",
+        maps: "老街十三號 彰化縣鹿港鎮瑤林街13號"
+      }
+    ];
+
+    const TRANSIT = [
+      ["汐止 → 彰化", "台鐵 103 自強", "05:50 集合；06:05 → 09:15", "約 NT$593"],
+      ["彰化 → 溪湖", "員林客運 19 路", "10:30（12/1 起 10:35）→ 約 11:05", "NT$48"],
+      ["溪湖 → 鹿港", "員林客運 6705", "13:36 → 約 14:10", "約 NT$40"],
+      ["鹿港 → 王功", "員林客運 6708", "10:20 → 約 10:50", "約 NT$30"],
+      ["王功 → 鹿港", "員林客運 6708", "13:10 → 約 13:40（14:25 僅假日）", "約 NT$30"],
+      ["鹿港 → 彰化", "彰化客運 6900", "14:20（假日）／14:45（平日）→ 約 15:05／15:30", "NT$44"],
+      ["彰化 → 汐止", "台鐵 138 自強", "17:58 → 20:52", "約 NT$593"]
+    ];
+
+    const TIPS = [
+      ["台鐵去程", "05:50 汐止車站大廳集合，05:55 進站；06:05 搭自強 103，09:15 到彰化。06:05 是 06:00 後第一班。"],
+      ["台鐵回程", "彰化 17:58 搭自強 138，20:52 到汐止；也可搭 18:06 自強 158，21:19 到。"],
+      ["彰化 → 溪湖", "10:30 在彰化客運彰化站搭員林客運 19 路（12/1 起 10:35），溪湖站下車，車程約 35–40 分、NT$48；錯過要等 13:30。"],
+      ["溪湖 → 鹿港", "12:10 吃完阿枝，步行 20 分回溪湖站，13:20 到站，搭 13:36 的 6705，約 14:10 到鹿港；下一班 16:36，務必準時。"],
+      ["鹿港 → 王功", "10:20 鹿港乘車處搭 6708，約 10:50 到王功市區；回程 13:10、14:25。14:25 僅假日可接 15:20 的 6900，平日務必搭 13:10。"],
+      ["王功吃法", "王功站下車步行 3–5 分就是蚵仔炸街，不用走 2 公里到漁港；只吃蚵仔炸，不排燈塔、景觀橋、福海宮。"],
+      ["鹿港 → 彰化", "14:20（假日）／14:45（平日）在鹿港乘車處搭 6900，約 45 分到彰化，NT$44；平日 14:45 後下一班 17:40，會錯過 138，務必準時。"],
+      ["行李", "Day 1 先到鹿港飯店 check-in；Day 2 退房後寄放行李，13:50 回飯店取，14:10 前回乘車處搭 6900。"],
+      ["公休速查", "阿枝週三、老龍師週一、素珠週二、品先週二、漢彬週三、蔡澤記週五、巷仔內週一、巧味週二；阿泉 Google 顯示週五休，出發前再確認。"],
+      ["票卡", "台鐵與公車都可刷悠遊卡／一卡通；公車上下車都要刷卡。"]
+    ];
+
+    const BUDGET = [
+      ["台鐵（汐止–彰化來回）", "約 NT$1,186／人"],
+      ["公車（彰化–溪湖–鹿港–王功）", "約 NT$200–230／人"],
+      ["餐飲（12 樣小吃＋羊肉爐）", "NT$1,200–1,800／人"],
+      ["住宿（雙人房一晚）", "NT$2,500–4,000／房"],
+      ["門票與體驗", "NT$0（本行程不排景點）"],
+      ["合計（兩人同行、住宿均分）", "約 NT$3,900–5,300／人"]
+    ];
+
+    const NOTES = [
+      "台鐵與公車時刻為 2026.11.24 查詢；出發前用台鐵 App、ibus 或 Google Maps 再確認，連假與假日班次可能調整。",
+      "汐止去程 05:50 車站大廳集合、05:55 進站；06:05 自強 103 發車，建議提前買票或確認悠遊卡餘額。",
+      "19 路 12/1 起 10:30 改為 10:35；若在 12/1 前出發，請以 10:30 為準。",
+      "6705 溪湖→鹿港 13:36 後下一班 16:36；12:10 吃完阿枝，12:30 走回溪湖站，13:20 前到站。",
+      "6708 王功回程 13:10、14:25；14:25 僅假日可接 15:20 的 6900，平日 14:45 後下一班 6900 是 17:40，會錯過 138，平日務必搭 13:10。",
+      "公休速查：阿枝週三、老龍師週一、素珠週二、品先週二、漢彬週三、蔡澤記週五、巷仔內週一、巧味週二。阿泉 Google 顯示週五休，其他來源多寫每日，出發前再確認。",
+      "本行程只排吃，不排老街、天后宮、龍山寺、王功漁港、福海宮；鹿港老街只作為移動與吃點位置。",
+      "Google 評分為 2026.11.24 查詢，評論數與分數會變動；營業時間、公休日與票價出發前請再確認。",
+      "田尾、北斗、芳苑海空步道等景點未排入；本行程以吃為主，不建議再塞景點。"
+    ];
+
+    const FOODS = [
+      { name: "爌肉飯", shop: "阿泉爌肉飯", area: "彰化市", rating: "4.2★（6,965 則）", note: "彰化人的早餐就是這一碗" },
+      { name: "彰化肉圓", shop: "阿璋肉圓", area: "彰化市", rating: "4.2★（約 1.7 萬則）", note: "Q 皮＋筍丁肉餡，配龍髓湯" },
+      { name: "木瓜牛乳", shop: "彰化木瓜牛乳大王", area: "彰化市", rating: "4.3★（5,770 則）", note: "60 年果汁老店" },
+      { name: "羊肉爐", shop: "阿枝羊肉店", area: "溪湖", rating: "4.0★（6,102 則）", note: "薑絲湯頭＋羊三層" },
+      { name: "麵線糊", shop: "王罔麵線糊", area: "鹿港", rating: "4.2★（7,821 則）", note: "用喝的鹿港早餐" },
+      { name: "芋丸", shop: "素珠芋丸", area: "鹿港", rating: "4.2★（1,077 則）", note: "芋籤包肉燥，乾湯皆可" },
+      { name: "水晶餃", shop: "漢彬／蔡澤記", area: "鹿港", rating: "漢彬 4.4★（864）／蔡澤記 4.4★（241）", note: "第一市場的兩家老店" },
+      { name: "蚵仔煎", shop: "品先蚵仔煎", area: "鹿港", rating: "4.7★（1,219 則）", note: "甜醬＋鮮蚵，配蝦猴酥" },
+      { name: "蝦猴酥", shop: "品先／王功蚵仔炸", area: "鹿港・王功", rating: "品先 4.7★／巷仔內 4.3★", note: "鹿港限定下酒菜" },
+      { name: "肉包", shop: "阿振／老龍師", area: "鹿港", rating: "阿振 4.2★（7,502）／老龍師 4.3★（3,696）", note: "皮 Q 與皮薄之爭" },
+      { name: "蚵嗲", shop: "巷仔內／巧味", area: "王功", rating: "巷仔內 4.3★（4,805）／巧味 4.6★（883）", note: "珍珠蚵產地直吃" },
+      { name: "粉粿冰", shop: "源記粉粿冰", area: "鹿港", rating: "4.3★", note: "第一市場的傳統甜湯" }
+    ];
+
+    const tabsEl = document.querySelector("#tabs");
+    const dayView = document.querySelector("#day-view");
+    const foodView = document.querySelector("#food-view");
+    const stayView = document.querySelector("#stay-view");
+    const overview = document.querySelector("#overview");
+    const entriesEl = document.querySelector("#entries");
+    const emptyEl = document.querySelector("#empty");
+    const countEl = document.querySelector("#count");
+    const search = document.querySelector("#search");
+
+    const state = { tab: "1", query: "" };
+    const storageKey = "changhua-food-checklist";
+    let checked = new Set(loadChecked());
+
+    function loadChecked() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        return raw ? JSON.parse(raw) : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveChecked() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...checked]));
+      } catch (error) {
+        /* localStorage 不可用時，勾選只在本次瀏覽有效 */
+      }
+    }
+
+    function directionsUrl(day) {
+      const params = new URLSearchParams({
+        api: "1",
+        origin: day.route.origin,
+        destination: day.route.destination,
+        travelmode: "transit"
+      });
+      return `https://www.google.com/maps/dir/?${params}`;
+    }
+
+    function mapUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = TABS.map(tab => (
+        `<button class="tab" type="button" role="tab" data-tab="${tab.id}" aria-selected="${state.tab === tab.id}">${tab.label}</button>`
+      )).join("");
+    }
+
+    function renderOverview(day) {
+      overview.innerHTML = `
+        <div class="overview-head">
+          <div>
+            <p class="overview-kicker">${day.kicker}</p>
+            <h2>${day.title}</h2>
+            <p class="overview-note">${day.note}</p>
+          </div>
+          <a class="route-btn" href="${directionsUrl(day)}" target="_blank" rel="noopener noreferrer">
+            <svg class="ic" aria-hidden="true"><use href="#i-train"/></svg>查今日大眾運輸
+          </a>
+        </div>
+        <div class="route-chips">
+          ${day.routeChips.map((chip, index) => {
+            const label = typeof chip === "string" ? chip : chip.label;
+            const slug = day.stops[index] ? day.stops[index].slug : "";
+            return `${index ? '<span class="route-arrow" aria-hidden="true">→</span>' : ""}<button class="route-chip" type="button" data-slug="${slug}"><b>${String(index + 1).padStart(2, "0")}</b>${label}</button>`;
+          }).join("")}
+        </div>
+        <ul class="overview-stats">
+          ${day.stats.map(([value, label]) => `<li><strong>${value}</strong><span>${label}</span></li>`).join("")}
+        </ul>
+      `;
+    }
+
+    function stopHtml(stop, index) {
+      const facts = stop.fields.map(field => {
+        const [label, value] = Array.isArray(field) ? field : [field.label, field.value];
+        return `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>`;
+      }).join("");
+      const tags = stop.tags.map(tag => `<span class="tag">${tag}</span>`).join("");
+      const maps = stop.maps.map(item => (
+        `<a class="map-link" href="${mapUrl(item.query)}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>${item.label}</a>`
+      )).join("");
+      return `
+        <article class="stop accent-${stop.accent}" id="${stop.slug}" style="animation-delay:${Math.min(index, 10) * 28}ms">
+          <div class="stop-time">
+            <span class="time">${stop.time}</span>
+            <span class="stay">${stop.stay}</span>
+          </div>
+          <div class="stop-card">
+            <div class="stop-head">
+              <span class="kind"><svg class="ic" aria-hidden="true"><use href="#i-${stop.icon}"/></svg>${stop.kind}</span>
+              <h3>${stop.title}</h3>
+            </div>
+            <p class="stop-note">${stop.note}</p>
+            <dl class="facts">${facts}</dl>
+            <div class="stop-foot">
+              <div class="tags">${tags}</div>
+              <div class="map-links">${maps}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEntries() {
+      const day = DAYS[state.tab];
+      const query = state.query.trim().toLowerCase();
+      const filtered = day.stops.filter(stop => {
+        if (!query) return true;
+        const haystack = [stop.time, stop.stay, stop.title, stop.kind, stop.note, ...stop.tags, ...stop.fields.map(field => Array.isArray(field) ? field.join(" ") : `${field.label} ${field.value}`), ...stop.maps.map(map => map.label)].join(" ").toLowerCase();
+        return haystack.includes(query);
+      });
+
+      entriesEl.innerHTML = filtered.map((stop, index) => stopHtml(stop, index)).join("");
+      emptyEl.hidden = filtered.length > 0;
+      countEl.textContent = query
+        ? `找到 ${filtered.length} 個行程節點`
+        : `共 ${day.stops.length} 個行程節點`;
+    }
+
+    function renderFood() {
+      const done = checked.size;
+      const total = FOODS.length;
+      const percent = Math.round((done / total) * 100);
+      foodView.innerHTML = `
+        <div class="view-head">
+          <p class="view-kicker">CHECKLIST · 12 BITES</p>
+          <h2>彰化必吃 12 樣</h2>
+          <p>從早餐的爌肉飯到回程的肉圓，把想吃的打勾；每樣附 Google 評分（2026.11.24 查詢）。勾選狀態會存在這台裝置的瀏覽器裡，下次打開還在。</p>
+        </div>
+        <div class="progress">
+          <div class="progress-track"><div class="progress-bar" style="width:${percent}%"></div></div>
+          <p id="food-progress">已吃 ${done} / ${total}</p>
+          <button class="reset" type="button" data-reset>重設</button>
+        </div>
+        <div class="check-grid">
+          ${FOODS.map((food, index) => {
+            const id = String(index);
+            const isDone = checked.has(id);
+            return `
+              <label class="check${isDone ? " done" : ""}">
+                <input type="checkbox" data-id="${id}"${isDone ? " checked" : ""}>
+                <span class="check-box"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+                <span class="check-body">
+                  <strong>${food.name}</strong>
+                  <span>${food.shop}・${food.area}</span>
+                  <span class="rating">Google ${food.rating}</span>
+                  <em>${food.note}</em>
+                </span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function updateFoodProgress() {
+      const total = FOODS.length;
+      const done = checked.size;
+      const bar = foodView.querySelector(".progress-bar");
+      const text = foodView.querySelector("#food-progress");
+      if (bar) bar.style.width = `${Math.round((done / total) * 100)}%`;
+      if (text) text.textContent = `已吃 ${done} / ${total}`;
+    }
+
+    function renderStay() {
+      stayView.innerHTML = `
+        <div class="view-head">
+          <p class="view-kicker">STAY &amp; MOVE · 住宿與交通</p>
+          <h2>住鹿港，搭公車跑海線</h2>
+          <p>第一晚住鹿港市區；第二天把行李寄放在飯店，搭 6708 去王功，回程取行李再搭 6900 到彰化。以下房價為 2026 年查到的區間，實際以訂房平台為準。</p>
+        </div>
+        <h3 class="subhead">住宿選項</h3>
+        <div class="stay-grid">
+          ${STAYS.map(stay => `
+            <article class="stay-card">
+              <h4>${stay.name}</h4>
+              <span class="area">${stay.area}</span>
+              <span class="price">${stay.price}</span>
+              <p>${stay.note}</p>
+              <a class="map-link" href="${mapUrl(stay.maps)}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>查看位置</a>
+            </article>
+          `).join("")}
+        </div>
+        <h3 class="subhead">分段交通</h3>
+        <div class="table-wrap">
+          <table class="budget transit-table">
+            <thead><tr><th>路段</th><th>班次</th><th>時間</th><th>票價</th></tr></thead>
+            <tbody>
+              ${TRANSIT.map(row => (
+                `<tr><td data-label="路段">${row[0]}</td><td data-label="班次">${row[1]}</td><td data-label="時間">${row[2]}</td><td data-label="票價">${row[3]}</td></tr>`
+              )).join("")}
+            </tbody>
+          </table>
+        </div>
+        <h3 class="subhead">怎麼移動</h3>
+        <ul class="tips">
+          ${TIPS.map(([title, text], index) => `<li><b>${index + 1}</b><span><strong>${title}</strong>：${text}</span></li>`).join("")}
+        </ul>
+        <h3 class="subhead">預算概估</h3>
+        <div class="table-wrap">
+          <table class="budget">
+            <thead><tr><th>項目</th><th>預估金額</th></tr></thead>
+            <tbody>
+              ${BUDGET.map((row, index) => (
+                `<tr${index === BUDGET.length - 1 ? ' class="total"' : ""}><td>${row[0]}</td><td>${row[1]}</td></tr>`
+              )).join("")}
+            </tbody>
+          </table>
+        </div>
+        <h3 class="subhead">出發前確認</h3>
+        <ul class="notes">
+          ${NOTES.map(note => `<li>${note}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    function render() {
+      renderTabs();
+      const isDay = state.tab === "1" || state.tab === "2";
+      dayView.hidden = !isDay;
+      foodView.hidden = state.tab !== "food";
+      stayView.hidden = state.tab !== "stay";
+
+      if (isDay) {
+        renderOverview(DAYS[state.tab]);
+        renderEntries();
+      } else if (state.tab === "food") {
+        renderFood();
+      } else {
+        renderStay();
+      }
+    }
+
+    tabsEl.addEventListener("click", event => {
+      const button = event.target.closest("[data-tab]");
+      if (!button) return;
+      state.tab = button.dataset.tab;
+      state.query = "";
+      search.value = "";
+      render();
+      const bar = document.querySelector(".tabbar");
+      window.scrollTo({ top: bar.offsetTop, behavior: "smooth" });
+    });
+
+    search.addEventListener("input", () => {
+      state.query = search.value;
+      renderEntries();
+    });
+
+    overview.addEventListener("click", event => {
+      const chip = event.target.closest("[data-slug]");
+      if (!chip) return;
+      state.query = "";
+      search.value = "";
+      renderEntries();
+      const target = document.getElementById(chip.dataset.slug);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    foodView.addEventListener("change", event => {
+      const input = event.target.closest('input[type="checkbox"]');
+      if (!input) return;
+      const id = input.dataset.id;
+      if (input.checked) {
+        checked.add(id);
+      } else {
+        checked.delete(id);
+      }
+      saveChecked();
+      input.closest(".check").classList.toggle("done", input.checked);
+      updateFoodProgress();
+    });
+
+    foodView.addEventListener("click", event => {
+      if (!event.target.closest("[data-reset]")) return;
+      checked = new Set();
+      saveChecked();
+      renderFood();
+    });
+
+    render();
+  </script>
+</body>
+</html>
