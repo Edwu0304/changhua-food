@@ -354,6 +354,20 @@
     .stay-card .price { color: var(--ink-2); font-size: 13px; font-weight: 800; }
     .stay-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
     .stay-card .map-link { align-self: flex-start; margin-top: 6px; }
+    .city-plan-note { margin: 0 0 18px; padding: 15px 18px; border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 12px; background: var(--card); color: var(--ink-2); font-size: 13px; line-height: 1.75; }
+    .city-plan-note strong { color: var(--brick); }
+    .city-steps { display: grid; gap: 14px; }
+    .city-step { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .city-step-head { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 12px; }
+    .city-period { padding: 5px 10px; border-radius: 999px; background: #f7e7e2; color: var(--brick); font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+    .city-step h3 { margin: 0; font-family: var(--font-serif); font-size: 20px; font-weight: 800; }
+    .city-step > p { margin: 10px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
+    .city-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 8px; margin-top: 14px; }
+    .city-pick { display: flex; min-height: 76px; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper-2); color: var(--ink); text-decoration: none; transition: border-color .18s ease, transform .18s ease; }
+    .city-pick:hover { border-color: var(--brick); transform: translateY(-1px); }
+    .city-pick strong { font-family: var(--font-serif); font-size: 15px; font-weight: 800; }
+    .city-pick small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .city-disclaimer { margin: 16px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
     .tips { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
     .tips li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
     .tips b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); color: var(--brick); font-size: 11px; }
@@ -559,6 +573,7 @@
         <p>換個地點或小吃名稱試試，例如「肉圓」、「蚵仔」或「鹿港」。</p>
       </div>
     </section>
+    <section id="city-view" aria-label="彰化市一日美食行程" hidden></section>
     <section id="food-view" aria-label="美食清單" hidden></section>
     <section id="stay-view" aria-label="住宿與交通" hidden></section>
   </main>
@@ -574,6 +589,7 @@
     const TABS = [
       { id: "1", label: "第 1 天" },
       { id: "2", label: "第 2 天" },
+      { id: "city", label: "彰化市一日" },
       { id: "stay", label: "住宿・交通" },
       { id: "food", label: "美食清單" }
     ];
@@ -1169,8 +1185,65 @@
       { name: "粉粿冰", shop: "源記粉粿冰", area: "鹿港", rating: "4.3★", note: "第一市場的傳統甜湯" }
     ];
 
+    const CITY_PLAN = [
+      {
+        period: "上午・第一餐",
+        title: "爌肉飯大戰",
+        guide: "先選一間當主餐，別把三家都當完整正餐；魚市場可留作後段備選。",
+        shops: [
+          { name: "林小胖爌肉飯", note: "爌肉飯候選" },
+          { name: "阿泉爌肉飯", note: "原兩日行程中的早餐選項" },
+          { name: "魚市場爌肉飯", note: "後段／晚餐候選" }
+        ]
+      },
+      {
+        period: "午餐",
+        title: "肉圓與肉羹派",
+        guide: "阿三、北門口挑一間吃肉圓；想換湯食就選車路口肉羹。多人同行可分食比較。",
+        shops: [
+          { name: "阿三肉圓", note: "肉圓候選" },
+          { name: "北門口肉圓", note: "肉圓候選" },
+          { name: "車路口肉羹", note: "肉羹候選" }
+        ]
+      },
+      {
+        period: "午後・鹹甜小吃",
+        title: "小吃加點",
+        guide: "這組以小份分享為主，建議選 1–2 樣；寶珍香桂圓蛋糕可作外帶伴手禮，先確認實際門市位置。",
+        shops: [
+          { name: "大埔臭豆腐", note: "鹹食" },
+          { name: "古月館糯米炸", note: "糯米炸" },
+          { name: "阿貞炸饅頭", note: "炸物" },
+          { name: "寶珍香桂圓蛋糕", note: "外帶／伴手禮；定位先核對" },
+          { name: "大元麻糬", note: "甜點" }
+        ]
+      },
+      {
+        period: "下午茶",
+        title: "飲料與甜點共識組",
+        guide: "從四家挑一杯或一份甜點即可，留點胃給晚餐。",
+        shops: [
+          { name: "南海茶道・奶香金萱", note: "奶香金萱" },
+          { name: "御私藏鮮奶茶", note: "鮮奶茶" },
+          { name: "瘦子咖啡", note: "咖啡" },
+          { name: "岩森仙草", note: "仙草甜品" }
+        ]
+      },
+      {
+        period: "晚餐",
+        title: "想吃異國一點的收尾",
+        guide: "三家擇一作晚餐主站：想吃食堂料理、藥膳燒烤或蔬食都能替換。",
+        shops: [
+          { name: "興瑞食堂", note: "食堂料理" },
+          { name: "燒等幾勒中藥燒烤", note: "中藥燒烤" },
+          { name: "John手作蔬食", note: "蔬食" }
+        ]
+      }
+    ];
+
     const tabsEl = document.querySelector("#tabs");
     const dayView = document.querySelector("#day-view");
+    const cityView = document.querySelector("#city-view");
     const foodView = document.querySelector("#food-view");
     const stayView = document.querySelector("#stay-view");
     const overview = document.querySelector("#overview");
@@ -1328,6 +1401,37 @@
       `;
     }
 
+    function renderCity() {
+      cityView.innerHTML = `
+        <div class="view-head">
+          <p class="view-kicker">CHANGHUA CITY · FOOD WALK</p>
+          <h2>彰化市一日美食專程</h2>
+          <p>依你整理的討論熱點分五段：爌肉飯與肉圓肉羹是最多人點名的對決；小吃、飲料甜點則保留你提到「幾乎每 10 篇就出現一次」的高頻組，最後用異國風味收尾。所有店家都列為候選，不必一天全吃完。</p>
+        </div>
+        <div class="city-plan-note"><strong>建議吃法：</strong>每段先挑一間，炸物與甜點適合分食。店名可點開 Google Maps 搜尋定位；時段只是安排順序，店址、分店、營業時間與店距尚未逐一核實，出發前請先確認。</div>
+        <div class="city-steps">
+          ${CITY_PLAN.map((slot, index) => `
+            <article class="city-step">
+              <div class="city-step-head">
+                <span class="city-period">${String(index + 1).padStart(2, "0")} · ${slot.period}</span>
+                <h3>${slot.title}</h3>
+              </div>
+              <p>${slot.guide}</p>
+              <div class="city-picks" aria-label="${slot.title}候選店家">
+                ${slot.shops.map(shop => `
+                  <a class="city-pick" href="${mapUrl(`${shop.name} 彰化`)}" target="_blank" rel="noopener noreferrer">
+                    <strong>${shop.name}</strong>
+                    <small>${shop.note} · 開啟 Google Maps</small>
+                  </a>
+                `).join("")}
+              </div>
+            </article>
+          `).join("")}
+        </div>
+        <p class="city-disclaimer">熱門度描述依你提供的整理呈現，並非本網站獨立抽樣統計；本頁沒有替候選店家補入未核實的地址或營業時間。</p>
+      `;
+    }
+
     function updateFoodProgress() {
       const total = FOODS.length;
       const done = checked.size;
@@ -1393,12 +1497,15 @@
       renderTabs();
       const isDay = state.tab === "1" || state.tab === "2";
       dayView.hidden = !isDay;
+      cityView.hidden = state.tab !== "city";
       foodView.hidden = state.tab !== "food";
       stayView.hidden = state.tab !== "stay";
 
       if (isDay) {
         renderOverview(DAYS[state.tab]);
         renderEntries();
+      } else if (state.tab === "city") {
+        renderCity();
       } else if (state.tab === "food") {
         renderFood();
       } else {
