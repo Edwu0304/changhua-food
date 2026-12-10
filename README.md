@@ -8,7 +8,7 @@
 
 | 項目 | 內容 |
 | --- | --- |
-| 網站網址 | 尚未部署（目前為本機檔案） |
+| 網站網址 | [GitHub Pages 正式網站](https://edwu0304.github.io/changhua-food/) |
 | 入口檔案 | `index.html` |
 | 資料查證 | 2026.11.24 |
 | 行程天數 | 主線 2 天 1 夜；另含彰化市一日選擇版 |
@@ -140,7 +140,7 @@ Day 1 關鍵：10:30 搭 19 路；12:10 吃完阿枝，12:30 走回溪湖站，1
 
 ## 本機預覽
 
-直接以瀏覽器開啟 `index.html`，或起一個本機靜態伺服器：
+正式網站由 GitHub Pages 提供：[https://edwu0304.github.io/changhua-food/](https://edwu0304.github.io/changhua-food/)。本機檢視或修改時，可直接以瀏覽器開啟 `index.html`，或起一個本機靜態伺服器：
 
 ```bash
 python -m http.server 8000
