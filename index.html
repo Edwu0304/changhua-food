@@ -1220,7 +1220,6 @@
           },
           {
             "name": "瘦子咖啡",
-            "address": "彰化市光復路143巷4號",
             "hours": "11:00–18:30（在地資料；各日是否一致未確認）",
             "closed": "未查到",
             "rating": "未查到",
@@ -1231,7 +1230,6 @@
           },
           {
             "name": "燒等幾勒中藥燒烤",
-            "address": "彰化市曉陽路121號",
             "hours": "週一至週六 18:30–24:00（Google 資料）；另有名錄列 15:00–00:00",
             "closed": "週日（公開資料）",
             "rating": "4.4★（136 則；Google 資料，會變動）",
@@ -1654,11 +1652,11 @@
                   <article class="city-pick">
                     <h4>${shop.name}</h4>
                     <dl class="facts">
-                      ${[["地址", shop.address], ["營業", shop.hours], ["公休", shop.closed], ["Google 評分", shop.rating], ["推薦點", shop.recommended], ["參考價位", shop.price]].map(([label, value]) => `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>`).join("")}
+                      ${[["地址", shop.address], ["營業", shop.hours], ["公休", shop.closed], ["Google 評分", shop.rating], ["推薦點", shop.recommended], ["參考價位", shop.price]].filter(([label, value]) => label !== "地址" || value).map(([label, value]) => `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>`).join("")}
                     </dl>
                     ${shop.note ? `<p class="city-shop-note">${shop.note}</p>` : ""}
                     <div class="city-links">
-                      <a class="map-link" href="${mapUrl(`${shop.name} ${shop.address.includes("待確認") ? "彰化市" : shop.address.split("（")[0]}`)}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
+                      <a class="map-link" href="${mapUrl(`${shop.name} ${!shop.address || shop.address.includes("待確認") ? "彰化市" : shop.address.split("（")[0]}`)}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
                       <a class="map-link" href="${shop.source}" target="_blank" rel="noopener noreferrer">資料來源</a>
                       ${shop.extraSource ? `<a class="map-link" href="${shop.extraSource.url}" target="_blank" rel="noopener noreferrer">${shop.extraSource.label}</a>` : ""}
                       <a class="map-link" href="https://www.threads.com/share/BAgBJzaTKz" target="_blank" rel="noopener noreferrer">Threads 來源</a>
