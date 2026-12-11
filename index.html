@@ -585,7 +585,7 @@
   <footer>
     <div class="footer-inner">
       <strong>彰化吃兩天</strong>
-      <p>行程為示範規劃，營業時間、公休日、價格與交通資訊請以店家及官方公告為準。資料整理於 2026.11.24。頁面可離線瀏覽，Google Maps 連結需要網路。</p>
+      <p>行程為示範規劃，營業時間、公休日、價格與交通資訊請以店家及官方公告為準。兩天行程資料整理於 2026.11.24；彰化市候選資料更新於 2026.12.11。頁面可離線瀏覽，Google Maps 連結需要網路。</p>
     </div>
   </footer>
 
@@ -1192,19 +1192,31 @@
     const CITY_PLAN = [
       {
         "period": "市中心",
-        "title": "成功路・光復路・華山路",
+        "title": "成功路・光復路・華山路・永福街一帶",
         "guide": "先集中看車站周邊與市中心的餐飲；各店營業時段不同，依實際營業時間挑選。",
         "shops": [
           {
             "name": "阿泉爌肉飯",
             "address": "彰化市成功路216號",
-            "hours": "07:00–13:30（縣府資料；各星期例外未確認）",
-            "closed": "未查到；既有行程記載 Google 曾顯示週五休，出發前確認",
-            "rating": "4.2★（6,965 則；原行程 2026.11.24 紀錄，現況未確認）",
+            "hours": "07:00–13:30（Google Maps 目前顯示；各星期安排請再確認）",
+            "closed": "週五（Google Maps 2026.12.11 未列營業；出發前確認）",
+            "rating": "4.2★（7,009 則；Google Maps，2026.12.11）",
             "recommended": "爌肉飯、滷筍乾",
             "price": "約 NT$60–115／人（依公開菜單組合推估）",
             "source": "https://tenjo.tw/aquan-zhanghua/",
             "note": ""
+          },
+          {
+            "name": "阿正爌肉飯",
+            "address": "彰化市永福街35號",
+            "hours": "週一、二、五至日 21:30–02:30（Google Maps）；較舊食記列 22:00–03:00，時段有差異",
+            "closed": "Google Maps 未列週三、週四營業；較舊食記列週四休，請先確認",
+            "rating": "4.3★（1,886 則；Google Maps，2026.12.11）",
+            "recommended": "爌肉飯、腳筋飯；可加點茶碗蒸",
+            "price": "約 NT$60 起／人（2026.12.08 食記記載爌肉飯、腳筋飯各 NT$60；現價請確認）",
+            "source": "https://www.ifoodie.tw/blog/6b173dca3818fd0aa4d2082a-%E5%BD%B0%E5%8C%96%E4%BA%BA%E6%B0%A3%E6%8E%92%E9%9A%8A%E5%AE%B5%E5%A4%9C%EF%BC%81%E4%B8%80%E5%A4%A9%E5%8F%AA%E8%B3%A35%E5%B0%8F%E6%99%82%EF%BC%8C%E7%88%8C%E8%82%89%E9%A3%AF",
+            "extraSource": { "label": "補充食記", "url": "https://leafyeh.com/a-zheng/" },
+            "note": "Threads 另有回覆提到「中午開的阿正爌肉飯」，未能核實是否同一店；本筆依地址明確的永福街35號夜間店建檔。"
           },
           {
             "name": "瘦子咖啡",
@@ -1305,8 +1317,8 @@
       },
       {
         "period": "北門一帶",
-        "title": "中正路一段・三民路",
-        "guide": "車路口肉羹與兩家肉圓按街道集中排列；不必三家都吃，可選一間或分食。",
+        "title": "中正路一段・華山路・三民市場",
+        "guide": "華山路、三民市場與中正路一段店家集中在市中心北側；不必每家都吃，可選一間或分食。",
         "shops": [
           {
             "name": "車路口肉羹",
@@ -1331,6 +1343,18 @@
             "note": ""
           },
           {
+            "name": "阿星爌肉飯",
+            "address": "彰化市華山路177號",
+            "hours": "週一、週三至週日 06:15–14:00（食尚玩家店家資料；週二休）",
+            "closed": "週二（食尚玩家店家頁列明）",
+            "rating": "4.4★（718 則；Google Maps，2026.12.11）",
+            "recommended": "腿庫飯（爌肉飯）、豬腳飯、炸雞腿",
+            "price": "約 NT$70–110／人（2024 食記估價；現價未確認）",
+            "source": "https://supertaste.tvbs.com.tw/infocard/29934",
+            "extraSource": { "label": "價位參考", "url": "https://www.ptt.cc/bbs/Food/M.1705119626.A.741.html" },
+            "note": "Google Maps 店名顯示「星爌肉飯｜豬腳｜腳筋」；食尚玩家店家頁列名「阿星爌肉飯」。"
+          },
+          {
             "name": "阿三肉圓",
             "address": "彰化市三民路242號",
             "hours": "10:30–19:00（店家官網）",
@@ -1340,6 +1364,17 @@
             "price": "約 NT$60–180／人（依店家公告餐點價格組合推估）",
             "source": "https://www.asambahuan.com/",
             "note": ""
+          },
+          {
+            "name": "老朱爌肉飯（老店朱）",
+            "address": "彰化市中民街31號（三民市場內）",
+            "hours": "06:00–13:30（Google Maps 目前列週二至週日；2026 食記同列此時段）",
+            "closed": "週一（Google Maps 與 2026 食記列週二至週日營業；出發前確認）",
+            "rating": "4.0★（1,477 則；Google Maps，2026.12.11）",
+            "recommended": "爌肉飯、白菜滷、肉羹湯",
+            "price": "約 NT$50–100／人（2026.04 食記：爌肉飯 NT$50、白菜滷 NT$20、肉羹湯 NT$30）",
+            "source": "https://bigsharkgogogo.tw/lao-dian-zhucc/",
+            "note": "本筆指三民市場內中民街31號的老店朱；Google Maps 另有民生路的「老朱阿贊」近名店，請勿混為同一家。"
           }
         ]
       },
@@ -1351,13 +1386,13 @@
           {
             "name": "林小胖爌肉飯",
             "address": "彰化市民族路483號（安信藥局前）",
-            "hours": "17:30–23:00（在地資料）；另有資料列 18:30–00:30，時段有差異",
-            "closed": "在地資料列週六、週日；另有資料列週二、週三，未能確認現況",
-            "rating": "未查到",
+            "hours": "週一至週五 17:30–23:00（Google Maps 目前顯示；其他資料時段有差異）",
+            "closed": "Google Maps 週末未列營業；其他在地資料列週末休或週二、週三休，未能確認",
+            "rating": "3.9★（950 則；Google Maps，2026.12.11）",
             "recommended": "爌肉飯、排骨飯、筒仔米糕",
             "price": "約 NT$65–115／人（依公開菜單主食及湯品推估）",
             "source": "https://fatchien.tw/linpork/",
-            "note": ""
+            "note": "另稱「小胖控肉飯」，合併為此店；網路休假資訊不一致，出發前確認。"
           },
           {
             "name": "南海茶道・民族旗艦店",
@@ -1380,9 +1415,9 @@
           {
             "name": "魚市場爌肉飯",
             "address": "彰化市中正路二段320號",
-            "hours": "時間資料不一致：縣府列 20:30 至售完；其他資料列 16:30 起，請先確認",
-            "closed": "未查到；既有影片資料列週日休，現況未確認",
-            "rating": "未查到",
+            "hours": "週一至週六 16:30–19:00（Google Maps）；縣府資料列 20:30 至售完，時段不一致，請先確認",
+            "closed": "週日（Google Maps 目前列週一至週六營業；既有影片亦列週日休，出發前確認）",
+            "rating": "4.0★（3,449 則；Google Maps，2026.12.11）",
             "recommended": "爌肉飯、腳筋",
             "price": "未查到可確認的價位",
             "source": "https://tourism.chcg.gov.tw/FoodContent.aspx?id=57&chk=1e25ab6e-3e77-486e-afdc-842028d8e641&l=JP",
@@ -1603,9 +1638,9 @@
         <div class="view-head">
           <p class="view-kicker">CHANGHUA CITY · FOOD WALK</p>
           <h2>彰化市一日美食專程</h2>
-          <p>18 家候選依地址分區，先挑有興趣的店，再按實際營業時段安排；不必一天全部吃完。</p>
+          <p>21 家候選依地址分區，先挑有興趣的店，再按實際營業時段安排；不必一天全部吃完。</p>
         </div>
-        <div class="city-plan-note"><strong>出發前請確認：</strong>店址、時段、公休、評分與價格可能變動，來源不一致或尚未查到的欄位已註明。每人價位為參考估算，伴手禮另標每盒價格；分區不是實際步行路線。</div>
+        <div class="city-plan-note"><strong>候選統計：</strong>共 21 家有明確店名；另有 3 則回覆只提「控肉飯／爌肉飯」而未指名店家，未列入店數。<br><strong>出發前請確認：</strong>店址、時段、公休、評分與價格可能變動，來源不一致或尚未查到的欄位已註明。每人價位為參考估算，伴手禮另標每盒價格；分區不是實際步行路線。</div>
         <div class="city-steps">
           ${CITY_PLAN.map((slot, index) => `
             <section class="city-step">
@@ -1625,6 +1660,7 @@
                     <div class="city-links">
                       <a class="map-link" href="${mapUrl(`${shop.name} ${shop.address.includes("待確認") ? "彰化市" : shop.address.split("（")[0]}`)}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
                       <a class="map-link" href="${shop.source}" target="_blank" rel="noopener noreferrer">資料來源</a>
+                      ${shop.extraSource ? `<a class="map-link" href="${shop.extraSource.url}" target="_blank" rel="noopener noreferrer">${shop.extraSource.label}</a>` : ""}
                       <a class="map-link" href="https://www.threads.com/share/BAgBJzaTKz" target="_blank" rel="noopener noreferrer">Threads 來源</a>
                     </div>
                   </article>
