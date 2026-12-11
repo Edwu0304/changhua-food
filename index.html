@@ -578,6 +578,7 @@
       </div>
     </section>
     <section id="city-view" aria-label="彰化市一日美食行程" hidden></section>
+    <section id="yuanlin-view" aria-label="員林美食" hidden></section>
     <section id="food-view" aria-label="美食清單" hidden></section>
     <section id="stay-view" aria-label="住宿與交通" hidden></section>
   </main>
@@ -585,7 +586,7 @@
   <footer>
     <div class="footer-inner">
       <strong>彰化吃兩天</strong>
-      <p>行程為示範規劃，營業時間、公休日、價格與交通資訊請以店家及官方公告為準。兩天行程資料整理於 2026.11.24；彰化市候選資料更新於 2026.12.11。頁面可離線瀏覽，Google Maps 連結需要網路。</p>
+      <p>行程為示範規劃，營業時間、公休日、價格與交通資訊請以店家及官方公告為準。兩天行程資料整理於 2026.11.24；彰化市與員林候選資料整理於 2026.12.11。頁面可離線瀏覽，Google Maps 連結需要網路。</p>
     </div>
   </footer>
 
@@ -594,6 +595,7 @@
       { id: "1", label: "第 1 天" },
       { id: "2", label: "第 2 天" },
       { id: "city", label: "彰化市一日" },
+      { id: "yuanlin", label: "員林美食" },
       { id: "stay", label: "住宿・交通" },
       { id: "food", label: "美食清單" }
     ];
@@ -1471,9 +1473,149 @@
         ]
       }
     ];
+    const YUANLIN_PLAN = [
+      {
+            "period": "第一市場・民生路",
+            "title": "民生路・第一市場周邊",
+            "guide": "市場周邊幾家店位於民生路同一路段，營業時段不同，先確認再出發。",
+            "shops": [
+                  {
+                        "name": "東門賴家碗粿",
+                        "address": "彰化縣員林市民生路76號",
+                        "hours": "07:00–13:00；食尚玩家列週日 07:20 開始，來源有差異",
+                        "closed": "未查到固定公休日",
+                        "rating": "未查到",
+                        "recommended": "碗粿、芋蔥",
+                        "price": "未查到可確認的現行價位",
+                        "source": "https://supertaste.tvbs.com.tw/infocard/13842",
+                        "videoTime": 71,
+                        "note": "週日開店時間各來源不同。"
+                  },
+                  {
+                        "name": "明米苔目拉仔麵",
+                        "address": "彰化縣員林市民生路70號",
+                        "hours": "食尚玩家列週一至週五 06:30–14:30；現行時段未確認",
+                        "closed": "未查到可確認的固定公休日",
+                        "rating": "未查到",
+                        "recommended": "拉仔麵、米苔目",
+                        "price": "未查到可確認的現行價位",
+                        "source": "https://supertaste.tvbs.com.tw/food/361104",
+                        "extraSource": {
+                              "label": "店家公告",
+                              "url": "https://www.facebook.com/100057611282853"
+                        },
+                        "videoTime": 278,
+                        "note": "店家社群曾公告 2026/11/27–12/21 暫停營業；其他資料亦有列民生路72號，出發前請確認。"
+                  },
+                  {
+                        "name": "員林第一市場菱角酥",
+                        "address": "彰化縣員林市民生路98號",
+                        "hours": "食記列平日 15:00–21:00、週末 11:00–21:00；其他資料列全週 15:00–21:00",
+                        "closed": "未查到",
+                        "rating": "未查到",
+                        "recommended": "菱角酥",
+                        "price": "未查到可確認的現行價位",
+                        "source": "https://letsplay.tw/yuan-lin-lingjiao-su/",
+                        "videoTime": 524,
+                        "note": "營業時段資料不同，售完可能提早收攤。"
+                  },
+                  {
+                        "name": "二郎木瓜牛奶",
+                        "address": "彰化縣員林市民生路100號",
+                        "hours": "10:00–00:00（食尚玩家資料）",
+                        "closed": "未查到固定公休日",
+                        "rating": "未查到",
+                        "recommended": "木瓜牛奶",
+                        "price": "未查到可確認的現行價位",
+                        "source": "https://supertaste.tvbs.com.tw/infocard/33778",
+                        "videoTime": 588,
+                        "note": ""
+                  }
+            ]
+      },
+      {
+            "period": "中正路",
+            "title": "中正路・梅干扣肉",
+            "guide": "中正路店家另列，實際移動與店家營業情況請先查看地圖。",
+            "shops": [
+                  {
+                        "name": "阿成梅干扣肉",
+                        "address": "彰化縣員林市中正路252號",
+                        "hours": "週一至週六 07:00–00:30（食尚玩家與食記資料；其他來源時段不同）",
+                        "closed": "週日（食尚玩家與食記資料）",
+                        "rating": "未查到",
+                        "recommended": "梅干扣肉飯",
+                        "price": "未查到可確認的現行價位",
+                        "source": "https://supertaste.tvbs.com.tw/food/357292",
+                        "videoTime": 1282,
+                        "note": "其他公開資料的營業時段不同。"
+                  }
+            ]
+      },
+      {
+            "period": "員水路二段",
+            "title": "員水路二段・傳統煎餅",
+            "guide": "位於員水路二段，與民生路市場及百果山店家分開安排。",
+            "shops": [
+                  {
+                        "name": "火雲掌伯豆標（榕樹下煎餅）",
+                        "address": "彰化縣員林市員水路二段133號",
+                        "hours": "06:30–11:00、13:30–17:00（食尚玩家資料）",
+                        "closed": "未查到固定公休日",
+                        "rating": "未查到",
+                        "recommended": "豆標／煎餅：紅豆、高麗菜",
+                        "price": "未查到可確認的現行價位",
+                        "source": "https://supertaste.tvbs.com.tw/infocard/13409",
+                        "videoTime": 666,
+                        "note": ""
+                  }
+            ]
+      },
+      {
+            "period": "百果山・員水路一段",
+            "title": "員水路一段・炸粿與蜜餞",
+            "guide": "兩處位於員水路一段，仍有距離；實際移動方式及開店情況請先查詢。",
+            "shops": [
+                  {
+                        "name": "百果山炸粿小吃攤",
+                        "address": "彰化縣員林市員水路一段197號",
+                        "hours": "07:00–19:00（食尚玩家資料；營業日資料有差異）",
+                        "closed": "資料不一致：食尚玩家列週一、二休，另有報導列週一休",
+                        "rating": "未查到",
+                        "recommended": "炸粿、蚵嗲",
+                        "price": "未查到可確認的現行價位",
+                        "source": "https://supertaste.tvbs.com.tw/infocard/32250",
+                        "extraSource": {
+                              "label": "店家社群",
+                              "url": "https://www.facebook.com/643994532478159"
+                        },
+                        "videoTime": 840,
+                        "note": "公休日來源不同，請先確認店家公告。"
+                  },
+                  {
+                        "name": "良泰蜜餞廠",
+                        "address": "彰化縣員林市員水路一段416號",
+                        "hours": "08:30–21:00（媒體資料）；商業目錄列 09:00–21:00",
+                        "closed": "未查到",
+                        "rating": "未查到",
+                        "recommended": "蜜餞：芒果羔、化應子、大仙李",
+                        "price": "未查到可確認的現行價位",
+                        "source": "https://www.thehubnews.net/archives/257801",
+                        "extraSource": {
+                              "label": "商業目錄",
+                              "url": "https://bizlion.com.tw/bizlion/Store/Detail?storeId=4745"
+                        },
+                        "videoTime": 960,
+                        "note": "營業時間來源有差異；另稱良泰蜜餞行。"
+                  }
+            ]
+      }
+];
+
     const tabsEl = document.querySelector("#tabs");
     const dayView = document.querySelector("#day-view");
     const cityView = document.querySelector("#city-view");
+    const yuanlinView = document.querySelector("#yuanlin-view");
     const foodView = document.querySelector("#food-view");
     const stayView = document.querySelector("#stay-view");
     const overview = document.querySelector("#overview");
@@ -1670,6 +1812,47 @@
         <p class="city-disclaimer">店家資料依可取得的官方網站、店家資料與公開報導整理；標示「未查到」不代表沒有資料。評分為引用來源紀錄，並非即時數值；請於出發前再次查詢。</p>
       `;
     }
+    function renderYuanlin(plan) {
+      const total = plan.reduce((count, area) => count + area.shops.length, 0);
+      yuanlinView.innerHTML = `
+        <div class="view-head">
+          <p class="view-kicker">YUANLIN · FOOD GUIDE</p>
+          <h2>員林美食</h2>
+          <p>依影片整理 ${total} 家可查證店家，按地址分區；先挑想吃的，再依營業時段安排。</p>
+        </div>
+        <div class="city-plan-note"><strong>依位置分區：</strong>分區不是實際步行路線，不必一次吃完。<br><strong>資料提醒：</strong>營業時間、公休日、價格可能變動；來源有差異或未查到的欄位已標示。影片中的百果山叭噗冰與烤魷魚攤，未能確認店家身分及店址，未列入店數。</div>
+        <div class="city-steps">
+          ${plan.map((area, index) => `
+            <section class="city-step">
+              <div class="city-step-head">
+                <span class="city-period">${String(index + 1).padStart(2, "0")} · ${area.period}</span>
+                <h3>${area.title}</h3>
+              </div>
+              <p>${area.guide}</p>
+              <div class="city-picks" aria-label="${area.title}候選店家">
+                ${area.shops.map(shop => `
+                  <article class="city-pick">
+                    <h4>${shop.name}</h4>
+                    <dl class="facts">
+                      ${[["地址", shop.address], ["營業", shop.hours], ["公休", shop.closed], ["Google 評分", shop.rating], ["推薦點", shop.recommended], ["參考價位", shop.price]].map(([label, value]) => `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>`).join("")}
+                    </dl>
+                    ${shop.note ? `<p class="city-shop-note">${shop.note}</p>` : ""}
+                    <div class="city-links">
+                      <a class="map-link" href="${mapUrl(`${shop.name} ${shop.address}`)}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
+                      <a class="map-link" href="${shop.source}" target="_blank" rel="noopener noreferrer">資料來源</a>
+                      ${shop.extraSource ? `<a class="map-link" href="${shop.extraSource.url}" target="_blank" rel="noopener noreferrer">${shop.extraSource.label}</a>` : ""}
+                      <a class="map-link" href="https://www.youtube.com/watch?v=n-4iMzHdSn4&amp;t=${shop.videoTime}s" target="_blank" rel="noopener noreferrer">影片片段</a>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            </section>
+          `).join("")}
+        </div>
+        <p class="city-disclaimer">店家資料參考影片與各店公開資料，時段、公休及價格請以店家最新公告為準。</p>
+      `;
+    }
+
     function updateFoodProgress() {
       const total = FOODS.length;
       const done = checked.size;
@@ -1736,6 +1919,7 @@
       const isDay = state.tab === "1" || state.tab === "2";
       dayView.hidden = !isDay;
       cityView.hidden = state.tab !== "city";
+      yuanlinView.hidden = state.tab !== "yuanlin";
       foodView.hidden = state.tab !== "food";
       stayView.hidden = state.tab !== "stay";
 
@@ -1744,6 +1928,8 @@
         renderEntries();
       } else if (state.tab === "city") {
         renderCity();
+      } else if (state.tab === "yuanlin") {
+        renderYuanlin(YUANLIN_PLAN);
       } else if (state.tab === "food") {
         renderFood();
       } else {
