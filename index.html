@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f6efe3">
   <title>彰化吃兩天｜火車＋公車兩天一夜美食行程</title>
   <meta name="description" content="從汐止搭台鐵到彰化，全程步行與公車的兩天一夜美食行程：彰化市爌肉飯與肉圓、溪湖羊肉爐、鹿港麵線糊與蚵仔煎、王功蚵嗲。含台鐵與公車班次、Google Maps 路線與必吃清單。">
+  <link rel="icon" href="data:,">
   <style>
     :root {
       color-scheme: light;
@@ -362,11 +363,14 @@
     .city-period { padding: 5px 10px; border-radius: 999px; background: #f7e7e2; color: var(--brick); font-size: 11px; font-weight: 800; letter-spacing: .04em; }
     .city-step h3 { margin: 0; font-family: var(--font-serif); font-size: 20px; font-weight: 800; }
     .city-step > p { margin: 10px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
-    .city-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 8px; margin-top: 14px; }
-    .city-pick { display: flex; min-height: 76px; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper-2); color: var(--ink); text-decoration: none; transition: border-color .18s ease, transform .18s ease; }
-    .city-pick:hover { border-color: var(--brick); transform: translateY(-1px); }
-    .city-pick strong { font-family: var(--font-serif); font-size: 15px; font-weight: 800; }
-    .city-pick small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .city-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px; margin-top: 14px; }
+    .city-pick { min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper-2); color: var(--ink); }
+    .city-pick h4 { margin: 0; font-family: var(--font-serif); font-size: 18px; font-weight: 800; line-height: 1.4; }
+    .city-pick .facts { gap: 10px 14px; margin-top: 14px; }
+    .city-pick .fact:first-child, .city-pick .fact:nth-child(2), .city-pick .fact:nth-child(3) { grid-column: 1 / -1; }
+    .city-pick .fact dd { font-size: 13px; }
+    .city-shop-note { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .city-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
     .city-disclaimer { margin: 16px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
     .tips { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
     .tips li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
@@ -1187,60 +1191,253 @@
 
     const CITY_PLAN = [
       {
-        period: "上午・第一餐",
-        title: "爌肉飯大戰",
-        guide: "先選一間當主餐，別把三家都當完整正餐；魚市場可留作後段備選。",
-        shops: [
-          { name: "林小胖爌肉飯", note: "爌肉飯候選" },
-          { name: "阿泉爌肉飯", note: "原兩日行程中的早餐選項" },
-          { name: "魚市場爌肉飯", note: "後段／晚餐候選" }
+        "period": "市中心",
+        "title": "成功路・光復路・華山路",
+        "guide": "先集中看車站周邊與市中心的餐飲；各店營業時段不同，依實際營業時間挑選。",
+        "shops": [
+          {
+            "name": "阿泉爌肉飯",
+            "address": "彰化市成功路216號",
+            "hours": "07:00–13:30（縣府資料；各星期例外未確認）",
+            "closed": "未查到；既有行程記載 Google 曾顯示週五休，出發前確認",
+            "rating": "4.2★（6,965 則；原行程 2026.11.24 紀錄，現況未確認）",
+            "recommended": "爌肉飯、滷筍乾",
+            "price": "約 NT$60–115／人（依公開菜單組合推估）",
+            "source": "https://tenjo.tw/aquan-zhanghua/",
+            "note": ""
+          },
+          {
+            "name": "瘦子咖啡",
+            "address": "彰化市光復路143巷4號",
+            "hours": "11:00–18:30（在地資料；各日是否一致未確認）",
+            "closed": "未查到",
+            "rating": "未查到",
+            "recommended": "單品手沖、拿鐵、焦糖布丁",
+            "price": "約 NT$90–210／人（以一杯咖啡估算）",
+            "source": "https://ants.tw/skinny-cafe/",
+            "note": ""
+          },
+          {
+            "name": "燒等幾勒中藥燒烤",
+            "address": "彰化市曉陽路121號",
+            "hours": "週一至週六 18:30–24:00（Google 資料）；另有名錄列 15:00–00:00",
+            "closed": "週日（公開資料）",
+            "rating": "4.4★（136 則；Google 資料，會變動）",
+            "recommended": "無骨雞腿排、甜不辣",
+            "price": "約 NT$150–300／人（依外送菜單組合推估）",
+            "source": "https://www.bizlion.com.tw/BizlionLegacy/Store/Detail?storeId=6588",
+            "note": ""
+          },
+          {
+            "name": "御私藏鮮奶茶・彰化成功店",
+            "address": "彰化市成功路41號",
+            "hours": "09:00–21:30（社群資料）；外送平台列 09:30 開始",
+            "closed": "未查到固定公休日；店家另有月度休假公告",
+            "rating": "未查到",
+            "recommended": "皇家重乳厚奶茶、茶王807鮮奶茶",
+            "price": "約 NT$35–100／人（單杯；門市與外送價格可能不同）",
+            "source": "https://sipspot.wisplu.com.tw/%E5%BD%B0%E5%8C%96%E7%B8%A3/%E5%BE%A1%E7%A7%81%E8%97%8F/",
+            "note": ""
+          },
+          {
+            "name": "興瑞食堂",
+            "address": "彰化市成功路94號1樓",
+            "hours": "週一、二、四至日 11:30–14:00、17:00–20:00；售完可能提早休息",
+            "closed": "週三",
+            "rating": "未查到",
+            "recommended": "打拋豬肉飯、泰式酸辣蝦湯",
+            "price": "約 NT$150–300／人（依公開餐點價格推估；現價未確認）",
+            "source": "https://changhua.vrworld.com.tw/store/%E8%88%88%E7%91%9E%E9%A3%9F%E5%A0%82/",
+            "note": ""
+          },
+          {
+            "name": "John手作蔬食",
+            "address": "彰化市華山路78號",
+            "hours": "11:30–14:00、17:30–21:00（蔬食名錄）",
+            "closed": "週一、週二（店家社群）",
+            "rating": "未查到",
+            "recommended": "松子羅勒麵、青醬野菇飯、溫沙拉",
+            "price": "約 NT$200–400／人（依外送菜單推估；內用價格可能不同）",
+            "source": "https://vegemap.merit-times.com/restaurant_detail/John%E6%89%8B%E4%BD%9C%E8%94%AC%E9%A3%9F?list=2",
+            "note": ""
+          }
         ]
       },
       {
-        period: "午餐",
-        title: "肉圓與肉羹派",
-        guide: "阿三、北門口挑一間吃肉圓；想換湯食就選車路口肉羹。多人同行可分食比較。",
-        shops: [
-          { name: "阿三肉圓", note: "肉圓候選" },
-          { name: "北門口肉圓", note: "肉圓候選" },
-          { name: "車路口肉羹", note: "肉羹候選" }
+        "period": "市中心",
+        "title": "民生路・太平街小吃",
+        "guide": "甜鹹小吃可分食；地址標示有差異的店家，先用地圖或電話核對。",
+        "shops": [
+          {
+            "name": "大元麻糬（大元餅行）",
+            "address": "彰化市民生路129巷4號（縣府資料）；另有資料列同巷6號",
+            "hours": "08:30–21:00（縣府資料；各日例外未確認）",
+            "closed": "未查到",
+            "rating": "未查到",
+            "recommended": "瘦肉鹹麻糬、花生麻糬、紅豆麻糬",
+            "price": "未查到可確認的現行價位",
+            "source": "https://tourism.chcg.gov.tw/FoodContent.aspx?id=93&chk=432c8ade-5f9c-4d65-b852-3aecfe2799a9&l=JP",
+            "note": ""
+          },
+          {
+            "name": "阿貞炸饅頭",
+            "address": "彰化市民生南路76-2號對面（食尚玩家標示）",
+            "hours": "週二至週日 13:00–18:00；另有資料列 14:00–18:30",
+            "closed": "週一（公開資料）",
+            "rating": "未查到",
+            "recommended": "爌肉炸饅頭、咖哩包",
+            "price": "未查到可確認的現行價位",
+            "source": "https://supertaste.tvbs.com.tw/infocard/6719",
+            "note": ""
+          },
+          {
+            "name": "古月館糯米炸",
+            "address": "彰化市太平街50號",
+            "hours": "週一至週三、週五至週日 13:30–19:30；另有資料列 13:15–20:30",
+            "closed": "週四（食尚玩家資料）",
+            "rating": "未查到",
+            "recommended": "花生糯米炸、芝麻糯米炸",
+            "price": "約 NT$50–100／人（依報導的小份／大份價格推估）",
+            "source": "https://supertaste.tvbs.com.tw/infocard/8827",
+            "note": ""
+          }
         ]
       },
       {
-        period: "午後・鹹甜小吃",
-        title: "小吃加點",
-        guide: "這組以小份分享為主，建議選 1–2 樣；寶珍香桂圓蛋糕可作外帶伴手禮，先確認實際門市位置。",
-        shops: [
-          { name: "大埔臭豆腐", note: "鹹食" },
-          { name: "古月館糯米炸", note: "糯米炸" },
-          { name: "阿貞炸饅頭", note: "炸物" },
-          { name: "寶珍香桂圓蛋糕", note: "外帶／伴手禮；定位先核對" },
-          { name: "大元麻糬", note: "甜點" }
+        "period": "北門一帶",
+        "title": "中正路一段・三民路",
+        "guide": "車路口肉羹與兩家肉圓按街道集中排列；不必三家都吃，可選一間或分食。",
+        "shops": [
+          {
+            "name": "車路口肉羹",
+            "address": "彰化市中正路一段314號",
+            "hours": "14:00–22:00（公開資料；各日例外未確認）",
+            "closed": "未查到",
+            "rating": "未查到",
+            "recommended": "肉羹、麵線糊、綜合",
+            "price": "約 NT$35–100／人（依公開菜單點一至兩碗推估）",
+            "source": "https://ifoodie.tw/post/69822df9eb74c4b0c9ac8600",
+            "note": ""
+          },
+          {
+            "name": "北門口肉圓",
+            "address": "彰化市中正路一段494號（總店）",
+            "hours": "11:00–19:00（縣府及食記資料；各日例外未確認）",
+            "closed": "未查到",
+            "rating": "未查到",
+            "recommended": "酥炸肉圓、龍骨髓湯",
+            "price": "約 NT$60–150／人（依公開菜單推估；實際現價可能不同）",
+            "source": "https://news.ustv.com.tw/food/shop/1318",
+            "note": ""
+          },
+          {
+            "name": "阿三肉圓",
+            "address": "彰化市三民路242號",
+            "hours": "10:30–19:00（店家官網）",
+            "closed": "週一公休，週二隔週休（店家官網）",
+            "rating": "4.3★（公開報導記載；現況未確認）",
+            "recommended": "干貝肉圓、肉圓、湯品",
+            "price": "約 NT$60–180／人（依店家公告餐點價格組合推估）",
+            "source": "https://www.asambahuan.com/",
+            "note": ""
+          }
         ]
       },
       {
-        period: "下午茶",
-        title: "飲料與甜點共識組",
-        guide: "從四家挑一杯或一份甜點即可，留點胃給晚餐。",
-        shops: [
-          { name: "南海茶道・奶香金萱", note: "奶香金萱" },
-          { name: "御私藏鮮奶茶", note: "鮮奶茶" },
-          { name: "瘦子咖啡", note: "咖啡" },
-          { name: "岩森仙草", note: "仙草甜品" }
+        "period": "民族路一帶",
+        "title": "民族路爌肉飯與飲料",
+        "guide": "兩間列在民族路同一路段，可依營業時段先後安排。",
+        "shops": [
+          {
+            "name": "林小胖爌肉飯",
+            "address": "彰化市民族路483號（安信藥局前）",
+            "hours": "17:30–23:00（在地資料）；另有資料列 18:30–00:30，時段有差異",
+            "closed": "在地資料列週六、週日；另有資料列週二、週三，未能確認現況",
+            "rating": "未查到",
+            "recommended": "爌肉飯、排骨飯、筒仔米糕",
+            "price": "約 NT$65–115／人（依公開菜單主食及湯品推估）",
+            "source": "https://fatchien.tw/linpork/",
+            "note": ""
+          },
+          {
+            "name": "南海茶道・民族旗艦店",
+            "address": "彰化市民族路521號",
+            "hours": "09:30–22:00（官方門市資料；各日例外未確認）",
+            "closed": "未查到",
+            "rating": "未查到",
+            "recommended": "奶香金萱茶",
+            "price": "奶香金萱茶約 NT$45 起／杯（參考師大店外送菜單，門市可能不同）",
+            "source": "https://www.nanhaisado.com.tw/_pages/store/index.php",
+            "note": "彰化市另有實踐路163號、永安街158號、大埔路511號門市；各店營業及價格請先確認。"
+          }
         ]
       },
       {
-        period: "晚餐",
-        title: "想吃異國一點的收尾",
-        guide: "三家擇一作晚餐主站：想吃食堂料理、藥膳燒烤或蔬食都能替換。",
-        shops: [
-          { name: "興瑞食堂", note: "食堂料理" },
-          { name: "燒等幾勒中藥燒烤", note: "中藥燒烤" },
-          { name: "John手作蔬食", note: "蔬食" }
+        "period": "南側",
+        "title": "中正路二段・大埔路",
+        "guide": "兩店位於南側街區；兩處仍有一段距離，出發前請用地圖確認交通與營業時間。",
+        "shops": [
+          {
+            "name": "魚市場爌肉飯",
+            "address": "彰化市中正路二段320號",
+            "hours": "時間資料不一致：縣府列 20:30 至售完；其他資料列 16:30 起，請先確認",
+            "closed": "未查到；既有影片資料列週日休，現況未確認",
+            "rating": "未查到",
+            "recommended": "爌肉飯、腳筋",
+            "price": "未查到可確認的價位",
+            "source": "https://tourism.chcg.gov.tw/FoodContent.aspx?id=57&chk=1e25ab6e-3e77-486e-afdc-842028d8e641&l=JP",
+            "note": ""
+          },
+          {
+            "name": "大埔臭豆腐",
+            "address": "彰化市大埔路477號",
+            "hours": "15:30–22:00（2025 在地資料）；另有資料列 16:00–22:30",
+            "closed": "週日（公開資料；請確認店家公告）",
+            "rating": "未查到",
+            "recommended": "香炸臭豆腐、麻辣鴨血",
+            "price": "約 NT$55–110／人（依公開食記菜單推估；現價可能不同）",
+            "source": "https://ants.tw/tai-po-stinky-tofu/",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "period": "較遠・伴手禮",
+        "title": "彰南路二段",
+        "guide": "離市中心較遠，建議另安排交通；禮盒價格是每盒而非每人餐費。",
+        "shops": [
+          {
+            "name": "寶珍香桂圓蛋糕",
+            "address": "彰化市彰南路二段169號",
+            "hours": "08:00–21:00（Google 資料）；縣府資料另列至 22:00",
+            "closed": "未查到固定公休日",
+            "rating": "4.4★（3,738 則；Google 資料，會變動）",
+            "recommended": "桂圓蛋糕、伊豆酥、肉角酥",
+            "price": "NT$125–300／盒（官方桂圓蛋糕商品價；規格不同）",
+            "source": "https://www.bzx.tw/contactus.htm",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "period": "位置待確認",
+        "title": "先確認地址再安排",
+        "guide": "以下店家地址有衝突，暫不將它排進確定的步行路線。",
+        "shops": [
+          {
+            "name": "岩森仙草",
+            "address": "地址待確認：店家社群列彰化市民生路221號；近期在地資料列成功路145號",
+            "hours": "11:00–22:00（在地資料；店址及時段請先確認）",
+            "closed": "週日（在地資料；請先確認）",
+            "rating": "未查到",
+            "recommended": "雙Q呷冰冰3號、芋頭沙鮮奶",
+            "price": "未查到可確認的現行價位",
+            "source": "https://as660707.com/%E5%B2%A9%E6%A3%AE%E4%BB%99%E8%8D%89/",
+            "note": ""
+          }
         ]
       }
     ];
-
     const tabsEl = document.querySelector("#tabs");
     const dayView = document.querySelector("#day-view");
     const cityView = document.querySelector("#city-view");
@@ -1406,12 +1603,12 @@
         <div class="view-head">
           <p class="view-kicker">CHANGHUA CITY · FOOD WALK</p>
           <h2>彰化市一日美食專程</h2>
-          <p>依你整理的討論熱點分五段：爌肉飯與肉圓肉羹是最多人點名的對決；小吃、飲料甜點則保留你提到「幾乎每 10 篇就出現一次」的高頻組，最後用異國風味收尾。所有店家都列為候選，不必一天全吃完。</p>
+          <p>18 家候選依地址分區，先挑有興趣的店，再按實際營業時段安排；不必一天全部吃完。</p>
         </div>
-        <div class="city-plan-note"><strong>建議吃法：</strong>每段先挑一間，炸物與甜點適合分食。店名可點開 Google Maps 搜尋定位；時段只是安排順序，店址、分店、營業時間與店距尚未逐一核實，出發前請先確認。</div>
+        <div class="city-plan-note"><strong>出發前請確認：</strong>店址、時段、公休、評分與價格可能變動，來源不一致或尚未查到的欄位已註明。每人價位為參考估算，伴手禮另標每盒價格；分區不是實際步行路線。</div>
         <div class="city-steps">
           ${CITY_PLAN.map((slot, index) => `
-            <article class="city-step">
+            <section class="city-step">
               <div class="city-step-head">
                 <span class="city-period">${String(index + 1).padStart(2, "0")} · ${slot.period}</span>
                 <h3>${slot.title}</h3>
@@ -1419,19 +1616,26 @@
               <p>${slot.guide}</p>
               <div class="city-picks" aria-label="${slot.title}候選店家">
                 ${slot.shops.map(shop => `
-                  <a class="city-pick" href="${mapUrl(`${shop.name} 彰化`)}" target="_blank" rel="noopener noreferrer">
-                    <strong>${shop.name}</strong>
-                    <small>${shop.note} · 開啟 Google Maps</small>
-                  </a>
+                  <article class="city-pick">
+                    <h4>${shop.name}</h4>
+                    <dl class="facts">
+                      ${[["地址", shop.address], ["營業", shop.hours], ["公休", shop.closed], ["Google 評分", shop.rating], ["推薦點", shop.recommended], ["參考價位", shop.price]].map(([label, value]) => `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>`).join("")}
+                    </dl>
+                    ${shop.note ? `<p class="city-shop-note">${shop.note}</p>` : ""}
+                    <div class="city-links">
+                      <a class="map-link" href="${mapUrl(`${shop.name} ${shop.address.includes("待確認") ? "彰化市" : shop.address.split("（")[0]}`)}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
+                      <a class="map-link" href="${shop.source}" target="_blank" rel="noopener noreferrer">資料來源</a>
+                      <a class="map-link" href="https://www.threads.com/share/BAgBJzaTKz" target="_blank" rel="noopener noreferrer">Threads 來源</a>
+                    </div>
+                  </article>
                 `).join("")}
               </div>
-            </article>
+            </section>
           `).join("")}
         </div>
-        <p class="city-disclaimer">熱門度描述依你提供的整理呈現，並非本網站獨立抽樣統計；本頁沒有替候選店家補入未核實的地址或營業時間。</p>
+        <p class="city-disclaimer">店家資料依可取得的官方網站、店家資料與公開報導整理；標示「未查到」不代表沒有資料。評分為引用來源紀錄，並非即時數值；請於出發前再次查詢。</p>
       `;
     }
-
     function updateFoodProgress() {
       const total = FOODS.length;
       const done = checked.size;
