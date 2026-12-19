@@ -574,6 +574,7 @@
     </section>
     <section id="city-view" aria-label="彰化市一日美食行程" hidden></section>
     <section id="yuanlin-view" aria-label="員林美食" hidden></section>
+    <section id="video-view" aria-label="影片推薦店家" hidden></section>
     <section id="food-view" aria-label="美食清單" hidden></section>
     <section id="stay-view" aria-label="住宿與交通" hidden></section>
   </main>
@@ -592,6 +593,7 @@
       { id: "3", label: "第 3 天" },
       { id: "city", label: "彰化市一日" },
       { id: "yuanlin", label: "員林美食" },
+      { id: "videos", label: "影片推薦店家" },
       { id: "stay", label: "住宿・交通" },
       { id: "food", label: "美食清單" }
     ];
@@ -1807,10 +1809,61 @@
       }
 ];
 
+
+    const VIDEO_RESTAURANTS = [
+      {video:1, name:"阿泉爌肉飯", area:"彰化市", address:"彰化市成功路216號", hours:"07:00–13:30", time:"01:35"},
+      {video:1, name:"堂糯米炸", area:"彰化市", address:"彰化市長安街146號", hours:"11:00–20:00（週末10:00營業）", time:"04:57"},
+      {video:1, name:"香香雞", area:"彰化市", address:"彰化市陳稜路176號", hours:"15:00–22:00", time:"08:20"},
+      {video:1, name:"肉圓仔湯", area:"彰化市", address:"彰化市大埔路631號", hours:"10:00–01:00", time:"10:07"},
+      {video:1, name:"大埔傳統古早味炸粿", area:"彰化市", address:"彰化市大埔路619-1號", hours:"14:30–20:30", time:"12:38"},
+      {video:1, name:"三民市場蒸餃", area:"彰化市", address:"彰化市永安街88巷12號", hours:"15:00–22:00（週二公休）", time:"15:10"},
+      {video:1, name:"關帝廟無名蘿蔔糕燉湯", area:"彰化市", address:"彰化市民族路469號", hours:"19:30–00:30（週日公休）", time:"17:13"},
+      {video:1, name:"白沙坑老店肉圓", area:"花壇鄉", address:"花壇鄉彰員路三段69號", hours:"08:00–17:40", time:"21:00"},
+      {video:1, name:"文德宮龍泉豆花", area:"花壇鄉", address:"花壇鄉彰員路三段360號（文德宮旁）", hours:"09:00–17:00", time:"23:30"},
+      {video:1, name:"魚市場爌肉飯", area:"彰化市", address:"彰化市中正路二段320號", hours:"16:30–21:30（週日公休）", time:"24:30"},
+      {video:2, name:"車路口肉圓傑", area:"彰化市", address:"彰化市永安街25號", hours:"07:30–18:00（週二公休）", time:"01:15"},
+      {video:2, name:"古月館糯米炸", area:"彰化市", address:"彰化市太平街50號", hours:"13:30–19:30（週四公休）", time:"03:19"},
+      {video:2, name:"萬芳蛤仔麵", area:"彰化市", address:"彰化市永興街13號", hours:"09:00–21:00（週三公休）", time:"05:45"},
+      {video:2, name:"永瑞果汁", area:"彰化市", address:"彰化市吉祥街7號", hours:"08:00–21:00", time:"09:13"},
+      {video:2, name:"華山佛跳牆", area:"彰化市", address:"彰化市華山路17號", hours:"11:00–20:00（週四公休）", time:"13:06"},
+      {video:2, name:"Stable Fly 穩定飛行模式", area:"彰化市", address:"彰化市永樂街44巷2號", hours:"11:00–19:00（週二、三公休）", time:"15:46"},
+      {video:2, name:"車路口碳烤", area:"彰化市", address:"彰化市中正路一段310號前", hours:"17:30–23:30（週日公休）", time:"19:15"},
+      {video:2, name:"腳筋飯阿正爌肉飯", area:"彰化市", address:"彰化市永福街35號", hours:"21:30–02:30（週三、四公休）", time:"23:30"},
+      {video:3, name:"北門口肉圓", area:"彰化市", address:"彰化市中正路一段494號", hours:"11:00–19:00", time:"01:37"},
+      {video:3, name:"燒肉圓", area:"彰化市", address:"彰化市東民街89號", hours:"10:30–16:00", time:"05:42"},
+      {video:3, name:"阿三肉圓", area:"彰化市", address:"彰化市三民路242號", hours:"10:30–19:00（週一公休）", time:"08:13"},
+      {video:3, name:"彰化阿璋肉圓", area:"彰化市", address:"彰化市長安街144號", hours:"09:30–22:30", time:"11:57"},
+      {video:3, name:"寶珠肉圓", area:"花壇鄉", address:"花壇鄉橋頭村花橋街135號", hours:"11:00–14:00（週一公休）", time:"17:43"},
+      {video:3, name:"肉圓詹", area:"北斗鎮", address:"北斗鎮中正路75號", hours:"09:00–18:00", time:"19:45"},
+      {video:3, name:"肉圓火", area:"北斗鎮", address:"北斗鎮中華路113號", hours:"09:00–17:00（週一公休）", time:"22:07"},
+      {video:3, name:"肉圓壽", area:"二林鎮", address:"二林鎮中山路119號", hours:"07:00–18:30（不定期公休）", time:"24:35"},
+      {video:4, name:"揚州肉圓芋丸", area:"鹿港鎮", address:"鹿港鎮大明路", hours:"06:30–13:30（週一公休）"},
+      {video:4, name:"蚯蚓龍山麵線糊", area:"鹿港鎮", address:"鹿港鎮民族路193號", hours:"06:00–17:30"},
+      {video:4, name:"漢彬水晶餃", area:"鹿港鎮", address:"鹿港鎮民族路189號", hours:"07:00–13:00（週三公休）"},
+      {video:4, name:"阿婆麻糬舖", area:"鹿港鎮", address:"鹿港鎮大明路9號", hours:"08:00–12:00"},
+      {video:4, name:"阿佑腳庫飯", area:"鹿港鎮", address:"鹿港鎮中山路439號505號前", hours:"04:30–07:00", addressNote:"來源地址原文為「中山路439號505號前」，門牌意義不明，照錄保留歧義。"},
+      {video:4, name:"鹿港肉焿泉", area:"鹿港鎮", address:"鹿港鎮公園一路41號", hours:"06:00–18:00"},
+      {video:4, name:"東華麵茶", area:"鹿港鎮", address:"鹿港鎮中山路409號", hours:"10:00–19:00"}
+    ];
+    const VIDEO_DETAILS = {
+      1:{title:"彰化老闆私藏小吃名單", url:"https://www.youtube.com/watch?v=DA9j0GN3F1E"},
+      2:{title:"彰化美食遺珠", url:"https://www.youtube.com/watch?v=DcTGskBMsnc"},
+      3:{title:"彰化肉圓評比 8 家", url:"https://www.youtube.com/watch?v=ezcFmf1T6Ro"},
+      4:{title:"鹿港小鎮 Brunch", url:"https://www.youtube.com/watch?v=wY-1xzgKd0o"}
+    };
+    function renderVideoRestaurants() {
+      const groups = [1,2,3,4].map(id => ({...VIDEO_DETAILS[id], id, shops: VIDEO_RESTAURANTS.filter(shop => shop.video === id)}));
+      videoView.innerHTML = `
+        <div class="view-head"><p class="view-kicker">VIDEO FOOD GUIDE · 33 SHOPS</p><h2>影片推薦店家</h2><p>整理自四支「痛風老饕易胖體質」完整影片名單；地址與營業時間依影片資料，可能變動，請出發前確認。未提供 Google 評分，故不列評分。影片資訊屬歷史資料，不代表目前營業狀態。</p></div>
+        <div class="video-groups">${groups.map(group => `<section class="city-step"><div class="city-step-head"><span class="city-period">影片 ${group.id} · ${group.shops.length} 家</span><h3>${group.title}</h3><a class="map-link" href="${group.url}" target="_blank" rel="noopener noreferrer">觀看完整影片</a></div><div class="city-picks">${group.shops.map(shop => `<article class="city-pick"><h4>${shop.name}</h4><dl class="facts"><div class="fact"><dt>區域</dt><dd>${shop.area}</dd></div><div class="fact"><dt>地址</dt><dd>${shop.address}</dd></div><div class="fact"><dt>影片列載營業時間</dt><dd>${shop.hours}</dd></div></dl>${shop.addressNote ? `<p class="city-shop-note">${shop.addressNote}</p>` : ''}<p class="city-shop-note">通風老饕影片推薦</p><div class="city-links"><a class="map-link" href="${mapUrl(`${shop.name} ${shop.addressNote ? shop.area : shop.address}`)}" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="map-link" href="${group.url}${shop.time ? `&amp;t=${Math.floor(shop.time.split(':')[0]*60+Number(shop.time.split(':')[1]))}` : ''}" target="_blank" rel="noopener noreferrer">${shop.time ? `影片片段 ${shop.time}` : '影片來源'}</a></div></article>`).join('')}</div></section>`).join('')}</div>
+        <p class="city-disclaimer">資料源自影片整理與影片資訊欄；影片未提供之評分或其他資料不補造。影片 4 的阿佑腳庫飯地址照錄原文，含未消歧的門牌資訊。</p>`;
+    }
+
     const tabsEl = document.querySelector("#tabs");
     const dayView = document.querySelector("#day-view");
     const cityView = document.querySelector("#city-view");
     const yuanlinView = document.querySelector("#yuanlin-view");
+    const videoView = document.querySelector("#video-view");
     const foodView = document.querySelector("#food-view");
     const stayView = document.querySelector("#stay-view");
     const overview = document.querySelector("#overview");
@@ -1992,6 +2045,7 @@
                       ${[["地址", shop.address], ["營業", shop.hours], ["公休", shop.closed], ["Google 評分", shop.rating], ["推薦點", shop.recommended], ["參考價位", shop.price]].filter(([label, value]) => label !== "地址" || value).map(([label, value]) => `<div class="fact"><dt>${label}</dt><dd>${value}</dd></div>`).join("")}
                     </dl>
                     ${shop.note ? `<p class="city-shop-note">${shop.note}</p>` : ""}
+                    ${["阿泉爌肉飯", "古月館糯米炸", "北門口肉圓", "阿三肉圓", "魚市場爌肉飯"].includes(shop.name) ? `<p class="city-shop-note">通風老饕影片推薦</p>` : ""}
                     <div class="city-links">
                       <a class="map-link" href="${mapUrl(`${shop.name} ${!shop.address || shop.address.includes("待確認") ? "彰化市" : shop.address.split("（")[0]}`)}" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
                       <a class="map-link" href="${shop.source}" target="_blank" rel="noopener noreferrer">資料來源</a>
@@ -2115,6 +2169,7 @@
       dayView.hidden = !isDay;
       cityView.hidden = state.tab !== "city";
       yuanlinView.hidden = state.tab !== "yuanlin";
+      videoView.hidden = state.tab !== "videos";
       foodView.hidden = state.tab !== "food";
       stayView.hidden = state.tab !== "stay";
 
@@ -2125,6 +2180,8 @@
         renderCity();
       } else if (state.tab === "yuanlin") {
         renderYuanlin(YUANLIN_PLAN);
+      } else if (state.tab === "videos") {
+        renderVideoRestaurants();
       } else if (state.tab === "food") {
         renderFood();
       } else {
