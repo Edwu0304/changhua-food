@@ -1,6 +1,6 @@
-# 彰化三天兩夜｜2026/12/25–27
+# 彰化兩天一夜｜2026/12/25–26
 
-從汐止搭台鐵到彰化，以公車與步行串聯彰化市、鹿港與王功；兩晚建議連住鹿港市區。景點與餐點時間為建議，不是已確認的交通時刻。
+12/25從汐止搭台鐵到彰化，第一天走訪彰化市並住彰化市一晚；12/26搭公車往返鹿港，遊覽古巷與小吃後回彰化轉台鐵返家。景點與餐點時間為建議，不是已確認的交通時刻。
 
 正式網站：https://changhua-food.vercel.app/；推送 GitHub `main` 後由既有 Vercel 專案自動部署。
 
@@ -8,28 +8,25 @@
 
 | 日期 | 路線與重點 | 夜宿 |
 | --- | --- | --- |
-| 12/25（五） | 汐止→彰化；扇形車庫→忠權社區→小西街巷→貓鼠麵→縣立美術館→八卦山天空步道；傍晚公車往鹿港 | 鹿港 |
-| 12/26（六） | 鹿港早餐→6708到王功→蚵仔炸→王功漁港與芳苑燈塔→6708回鹿港 | 鹿港 |
-| 12/27（日） | 鹿港第一市場→桂花巷藝術村→九曲巷、十宜樓與意樓→鹿港小吃→彰化轉台鐵回汐止 | — |
+| 12/25（五） | 汐止→彰化；扇形車庫→忠權社區→小西街巷→貓鼠麵→縣立美術館→八卦山天空步道→林小胖爌肉飯晚餐，關帝廟蘿蔔糕燉湯可作夜食 | 彰化市 |
+| 12/26（六） | 彰化搭公車→鹿港第一市場早餐（王罔、漢彬或蚯蚓龍山麵線糊擇一）→桂花巷藝術村→九曲巷、十宜樓與意樓→鹿港小吃→公車回彰化轉台鐵返汐止 | — |
 
 ### 交通與時間
 
-- [人事行政總處假期表](https://www.dgpa.gov.tw/FileConversion?filename=dgpa/files/202506/105f965b-c3e3-49e8-9e67-dadedccb2052.pdf)確認12/25–27為連假。台鐵及客運指定日期班次尚待確認，請留意假日運行與轉乘時間。
-- 原參考去程103為汐止06:05→彰化09:15；回程138為彰化17:58→汐止20:52。請用[台鐵日期查詢](https://tip.railway.gov.tw/tra-tip-web/tip/tip001/tip112/querybystation)核對12/25、12/27車次及票況。
-- 彰化與鹿港可查[彰化客運6900](https://www.changhuabus.com.tw/service_list.asp)；鹿港與王功可查[員林客運6708](https://ylbus.com.tw/bus_list?cid=1)。12/26當日站點及去回時刻尚待確認。
-- 6708到王功市區，並非已確認直達燈塔；市區至漁港接駁與返程待確認。若不方便銜接，就改留鹿港慢遊，不強求前往海邊。
-- 溪湖羊肉爐、彩虹屋／卡里善之樹不在這次順路主線；彰化市美食分頁與12樣美食清單保留作備選。
+- [人事行政總處假期表](https://www.dgpa.gov.tw/FileConversion?filename=dgpa/files/202506/105f965b-c3e3-49e8-9e67-dadedccb2052.pdf)確認12/25–26為連假期間。台鐵及客運指定日期班次尚待確認，請留意假日運行與轉乘時間。
+- 舊資料參考去程103為汐止06:05→彰化09:15、回程138為彰化17:58→汐止20:52，僅供查車次時參考；請用[台鐵日期查詢](https://tip.railway.gov.tw/tra-tip-web/tip/tip001/tip112/querybystation)核對12/25、12/26車次及票況。
+- 彰化與鹿港可查[彰化客運6900](https://www.changhuabus.com.tw/service_list.asp)；12/26往返站點、假日班次與轉乘時間請出發前確認。
+- 12/25住宿安排在彰化市。本頁沒有已查證的彰化市住宿店家資料，因此不列特定旅宿；訂房前請確認地址、入住時間與行李寄放服務。若需在彰化車站寄放行李，也請先確認車站服務。
 
 ### 景點開放資訊
 
 - [扇形車庫](https://tourism.chcg.gov.tw/AttractionsContent.aspx?id=29&chk=e51a4fad-7be7-43fd-9a61-56939757426f)：彰美路一段1號，12/25國定假日比照例假日10:00–16:00，免費。
 - [忠權3D彩繪社區](https://tourism.chcg.gov.tw/AttractionsContent.aspx?id=560&chk=5f0bab54-e45c-4df3-bda8-4a3d07ac3a8b&l=TW)：辭修路128巷與自立街交叉口，08:00–17:00。
 - [貓鼠麵](https://tourism.chcg.gov.tw/FoodContent.aspx?id=271&chk=3A6E3B3A-BB63-45C4-83F9-9B05EA8F417E&l=TW)：彰化市陳稜路223號，09:00–20:30，週四休。
-- [彰化縣立美術館](https://culture.bocach.gov.tw/portfolio/%E5%BD%B0%E5%8C%96%E7%B8%A3%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8/)：卦山路3號，週二至週日09:00–17:00，免費。 [天空步道](https://tourism.chcg.gov.tw/NewsContent.aspx?id=5452&chk=8d5a863c-ef00-44b4-8648-ce050480fea7&l=TW)12/12重新開放。
+- [彰化縣立美術館](https://culture.bocach.gov.tw/portfolio/%E5%BD%B0%E5%8C%96%E7%B8%A3%E7%AB%8B%E7%BE%8E%E8%A1%93%E9%A4%A8/)：卦山路3號，週二至週日09:00–17:00，免費。[天空步道](https://tourism.chcg.gov.tw/NewsContent.aspx?id=5452&chk=8d5a863c-ef00-44b4-8648-ce050480fea7&l=TW)12/12重新開放。
 - [九曲巷](https://tourism.chcg.gov.tw/AttractionsContent.aspx?id=143&chk=54c802d7-4beb-4025-b018-dfeb791f398e&l=TW)：金盛巷，十宜樓在巷內、意樓在南端；室內是否開放以現場為準。
-- [王功漁港](https://tourism.chcg.gov.tw/AttractionsContent.aspx?id=80&chk=7ca73fbb-c3e0-4c87-ba52-e2b0b3b04065&l=TW)：芳苑鄉漁港路900號；[芳苑燈塔](https://www.motcmpb.gov.tw/Lighthouse/Detail/539da9d2-bae2-4cdc-8af0-3500830f9d53?SiteId=1&NodeId=50091)位於港區，冬季09:00–17:00、週一休，連假依公告調整。
 
-## 彰化市候選美食
+## 彰化市區美食
 
 依地址相近分區，並非建議全部吃完或實際步行路線。營業、公休及價格可能變動；分店、來源差異與未查到的資料均保留，出發前請先確認。評分為來源紀錄，非即時數值。
 每家卡片另附使用者提供的 [Threads 參考連結](https://www.threads.com/share/BAgBJzaTKz)，不取代各店獨立來源。
@@ -95,6 +92,52 @@
 
 南海茶道另有實踐路163號、永安街158號、大埔路511號門市；各店營業及價格請先確認。
 
+## 影片店家整合
+
+適用影片店家已整合到市區或鹿港美食頁，店卡均含「通風老饕影片推薦」、Google Maps 與影片連結。彰化市店家保留原有影片時間戳；鹿港影片七家時間戳未能可靠核實，先連至完整影片。影片列載營業時間是影片資料，出發前仍請確認。
+
+### 彰化市區新增店家
+
+| 店家 | 地址 | 影片定位 |
+| --- | --- | --- |
+| 香香雞 | 彰化市陳稜路176號 | [影片1 08:20](https://www.youtube.com/watch?v=DA9j0GN3F1E&t=500s) |
+| 萬芳蛤仔麵 | 彰化市永興街13號 | [影片2 05:45](https://www.youtube.com/watch?v=DcTGskBMsnc&t=345s) |
+| 永瑞果汁 | 彰化市吉祥街7號 | [影片2 09:13](https://www.youtube.com/watch?v=DcTGskBMsnc&t=553s) |
+| 華山佛跳牆 | 彰化市華山路17號 | [影片2 13:06](https://www.youtube.com/watch?v=DcTGskBMsnc&t=786s) |
+| Stable Fly 穩定飛行模式 | 彰化市永樂街44巷2號 | [影片2 15:46](https://www.youtube.com/watch?v=DcTGskBMsnc&t=946s) |
+| 堂糯米炸 | 彰化市長安街146號 | [影片1 04:57](https://www.youtube.com/watch?v=DA9j0GN3F1E&t=297s) |
+| 彰化阿璋肉圓 | 彰化市長安街144號 | [影片3 11:57](https://www.youtube.com/watch?v=ezcFmf1T6Ro&t=717s) |
+| 車路口肉圓傑 | 彰化市永安街25號 | [影片2 01:15](https://www.youtube.com/watch?v=DcTGskBMsnc&t=75s) |
+| 三民市場蒸餃 | 彰化市永安街88巷12號 | [影片1 15:10](https://www.youtube.com/watch?v=DA9j0GN3F1E&t=910s) |
+| 關帝廟無名蘿蔔糕燉湯 | 彰化市民族路469號 | [影片1 17:13](https://www.youtube.com/watch?v=DA9j0GN3F1E&t=1033s) |
+| 車路口碳烤 | 彰化市中正路一段310號前 | [影片2 19:15](https://www.youtube.com/watch?v=DcTGskBMsnc&t=1155s) |
+| 燒肉圓 | 彰化市東民街89號 | [影片3 05:42](https://www.youtube.com/watch?v=ezcFmf1T6Ro&t=342s) |
+| 肉圓仔湯 | 彰化市大埔路631號 | [影片1 10:07](https://www.youtube.com/watch?v=DA9j0GN3F1E&t=607s) |
+| 大埔傳統古早味炸粿 | 彰化市大埔路619-1號 | [影片1 12:38](https://www.youtube.com/watch?v=DA9j0GN3F1E&t=758s) |
+
+以下六家與既有市區候選同名同址，保留原資料卡，只補上影片定位，不重複新增：
+
+| 既有店家 | 影片定位 |
+| --- | --- |
+| 阿泉爌肉飯 | [影片1 01:35](https://www.youtube.com/watch?v=DA9j0GN3F1E&t=95s) |
+| 阿正爌肉飯 | [影片2 23:30](https://www.youtube.com/watch?v=DcTGskBMsnc&t=1410s) |
+| 古月館糯米炸 | [影片2 03:19](https://www.youtube.com/watch?v=DcTGskBMsnc&t=199s) |
+| 魚市場爌肉飯 | [影片1 24:30](https://www.youtube.com/watch?v=DA9j0GN3F1E&t=1470s) |
+| 北門口肉圓 | [影片3 01:37](https://www.youtube.com/watch?v=ezcFmf1T6Ro&t=97s) |
+| 阿三肉圓 | [影片3 08:13](https://www.youtube.com/watch?v=ezcFmf1T6Ro&t=493s) |
+
+### 鹿港美食
+
+| 店家 | 地址 | 影片定位 |
+| --- | --- | --- |
+| 揚州肉圓芋丸 | 鹿港鎮大明路 | [影片4（時間戳待核實）](https://www.youtube.com/watch?v=wY-1xzgKd0o) |
+| 蚯蚓龍山麵線糊 | 鹿港鎮民族路193號 | [影片4（時間戳待核實）](https://www.youtube.com/watch?v=wY-1xzgKd0o) |
+| 漢彬水晶餃 | 鹿港鎮民族路189號 | [影片4（時間戳待核實）](https://www.youtube.com/watch?v=wY-1xzgKd0o) |
+| 阿婆麻糬舖 | 鹿港鎮大明路9號 | [影片4（時間戳待核實）](https://www.youtube.com/watch?v=wY-1xzgKd0o) |
+| 阿佑腳庫飯 | 鹿港鎮中山路439號505號前（影片原文含地址歧義） | [影片4（時間戳待核實）](https://www.youtube.com/watch?v=wY-1xzgKd0o) |
+| 鹿港肉焿泉 | 鹿港鎮公園一路41號 | [影片4（時間戳待核實）](https://www.youtube.com/watch?v=wY-1xzgKd0o) |
+| 東華麵茶 | 鹿港鎮中山路409號 | [影片4（時間戳待核實）](https://www.youtube.com/watch?v=wY-1xzgKd0o) |
+
 ## 網站與維護
 
-`index.html` 為自足單頁，`TABS` 控制分頁，`DAYS` 控制各天行程；`TRANSIT`、`TIPS`、`BUDGET` 與 `NOTES` 為住宿交通分頁資料；`CITY_PLAN` 與 `YUANLIN_PLAN` 保留美食候選。各景點連結提供地圖及資料來源，清單進度保存在瀏覽器本機。預覽可於本目錄執行 `python3 -m http.server 8000`。
+`index.html` 為自足單頁，`TABS` 控制分頁，`DAYS` 控制各天行程；`TRANSIT`、`TIPS`、`BUDGET` 與 `NOTES` 為住宿交通分頁資料；`CITY_PLAN` 保留彰化市原有候選，`VIDEO_RESTAURANTS` 提供影片資料並整合彰化市區與鹿港店家；市區同名同址店只補影片備註及定位。行程頁、彰化市區美食、鹿港美食與住宿交通共用同一份兩天設定。預覽可於本目錄執行 `python3 -m http.server 8000`。
