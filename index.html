@@ -575,6 +575,7 @@
       </div>
     </section>
     <section id="city-view" aria-label="彰化市區美食" hidden></section>
+    <section id="sights-view" aria-label="彰化景點" hidden></section>
     <section id="lukang-view" aria-label="鹿港美食" hidden></section>
     <section id="stay-view" aria-label="住宿與交通" hidden></section>
   </main>
@@ -592,8 +593,46 @@
       { id: "2", label: "第 2 天" },
       { id: "3", label: "第 3 天" },
       { id: "city", label: "彰化市區美食" },
+      { id: "sights", label: "彰化景點" },
       { id: "lukang", label: "鹿港美食" },
       { id: "stay", label: "住宿・交通" }
+    ];
+
+    const ATTRACTIONS = [
+      {
+        name: "桃源里森林步道（桃源裡森林步道）",
+        category: "自然步道",
+        info: "步道入口與當日路況請依地圖定位、天候及現場指標確認。",
+        mapQuery: "桃源里森林步道 彰化市",
+        source: "https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=440565"
+      },
+      {
+        name: "華陽公園",
+        category: "公園綠地",
+        info: "以地圖確認位置；實際設施與使用狀況依現場公告。",
+        mapQuery: "華陽公園 彰化市"
+      },
+      {
+        name: "國定古蹟－彰化威惠宮（彰邑開漳聖王）",
+        category: "古蹟廟宇",
+        info: "彰化市中華路239巷19號之1；官方資料列開放09:00–17:00，主祀開漳聖王。",
+        mapQuery: "彰化威惠宮 彰化市中華路239巷19號之1",
+        source: "https://tourism.chcg.gov.tw/AttractionsContent.aspx?id=88&chk=763a9e20-7bcc-4846-8c02-ccce7a80616a"
+      },
+      {
+        name: "八卦山文學步道",
+        category: "步道",
+        info: "全長約390公尺、全天開放，連接至八卦山景區步道。",
+        mapQuery: "彰化八卦山文學步道",
+        source: "https://tourism.chcg.gov.tw/AttractionsContent.aspx?id=485&chk=e9024444-f431-4006-9964-65c7236c975c"
+      },
+      {
+        name: "八卦山天空步道",
+        category: "步道",
+        info: "彰化市卦山路8-1號；官方資料列全天開放，約30分鐘可走完。",
+        mapQuery: "八卦山天空步道 彰化市卦山路8-1號",
+        source: "https://tourism.chcg.gov.tw/AttractionsContent.aspx?id=486&chk=27881324-5D97-4180-BD2D-1E13AACF73B6"
+      }
     ];
 
     const DAYS = {
@@ -1075,8 +1114,8 @@
   },
   "2": {
     "kicker": "DAY 2 · 12/26（六）彰化市・八卦山",
-    "title": "山城景點群：史蹟、文學步道與大佛",
-    "note": "兩攤早餐後走1895史蹟館、文學步道與大佛；大佛後先到13:30開門的古月館糯米炸吃點心，再前往縣立美術館與天空步道；下午回市區喝果汁、散步後回住宿休息，晚間再出門吃晚餐與宵夜。",
+    "title": "山城景點群：文學步道與大佛",
+    "note": "兩攤早餐後走訪八卦山文學步道與大佛；大佛後先到13:30開門的古月館糯米炸吃點心，再前往縣立美術館與天空步道；下午回市區喝果汁、散步後回住宿休息，晚間再出門吃晚餐與宵夜。",
     "stats": [
       [
         "12",
@@ -1098,7 +1137,7 @@
     "routeChips": [
       "阿星爌肉飯",
       "阿三肉圓",
-      "1895史蹟館・文學步道・大佛",
+      "文學步道・大佛",
       "古月館糯米炸（13:30）",
       "縣立美術館（14:00）",
       "八卦山天空步道",
@@ -1181,17 +1220,13 @@
         "kind": "景點路線",
         "accent": "sight",
         "icon": "path",
-        "title": "1895史蹟館・文學步道・八卦山大佛",
-        "note": "吃完兩攤後由1895史蹟館出發，走文學步道接大佛與九龍廣場；預排13:15離開大佛，步行約11分鐘到古月館，13:30開店後吃點心。依體力、天候與現場動線調整。",
+        "title": "八卦山文學步道・大佛",
+        "note": "吃完兩攤後前往八卦山文學步道，接續走訪大佛與九龍廣場；預排13:15離開大佛，步行約11分鐘到古月館，13:30開店後吃點心。依體力、天候與現場動線調整。",
         "tags": [],
         "fields": [
           [
-            "1895史蹟館",
-            "彰化市中山路二段500號；09:30–17:30，週一休"
-          ],
-          [
             "文學步道",
-            "由史蹟館附近起步、連往八卦山景區；約390公尺、全天開放"
+            "全長約390公尺，連接八卦山景區步道；全天開放（彰化旅遊資訊網）"
           ],
           [
             "八卦山大佛風景區",
@@ -1199,10 +1234,6 @@
           ]
         ],
         "maps": [
-          {
-            "label": "1895八卦山抗日保台史蹟館",
-            "query": "1895八卦山抗日保台史蹟館 彰化市中山路二段500號"
-          },
           {
             "label": "八卦山文學步道",
             "query": "彰化八卦山文學步道"
@@ -1962,7 +1993,7 @@
     const NOTES = [
       "行程日期為2026/12/25–27；12/25為國定假日，12/26–27為週末，店家、景點及交通以最新公告為準。",
       "孔廟開放時間為週二至週日08:30–17:00；武德殿官方建議電話確認開放時間（04-7292201）。",
-      "八卦山1895史蹟館週一休；大佛08:30–17:30；縣立美術館週二至週日09:00–17:00；天空步道全天開放。",
+      "八卦山大佛08:30–17:30；縣立美術館週二至週日09:00–17:00；天空步道全天開放。",
       "自強138班次依使用者指定；6933A官方班表列鹿港乘車處16:40發車，Google Maps估17:24抵彰化客運站、步行後約17:26抵台鐵站，實際公車到站受連假路況影響，出發前重查。",
       "易遊網住宿價格約於2026/12/20 05:06查詢：心旅兩晚含稅NT$4,852；承攜無窗標準房NT$5,602、城市景觀房NT$6,584。城市景觀房免費取消截止時間未確認，請以訂房頁為準。"
     ];
@@ -2351,6 +2382,7 @@
     const tabsEl = document.querySelector("#tabs");
     const dayView = document.querySelector("#day-view");
     const cityView = document.querySelector("#city-view");
+    const sightsView = document.querySelector("#sights-view");
     const lukangView = document.querySelector("#lukang-view");
     const stayView = document.querySelector("#stay-view");
     const overview = document.querySelector("#overview");
@@ -2496,6 +2528,35 @@
         <p class="city-disclaimer">原有店家資料依可取得的官方網站、店家資料與公開報導整理；影片新增店家按地址分區，影片列載營業時間可能變動。標示「未查到」不代表沒有資料；請於出發前再次確認。</p>
       `;
     }
+    function renderAttractions() {
+      sightsView.innerHTML = `
+        <div class="view-head">
+          <p class="view-kicker">CHANGHUA · SIGHTS</p>
+          <h2>彰化景點</h2>
+          <p>新增五處彰化市景點，可從地圖連結查看位置；步道入口、現場設施及開放狀況請依天候與官方或現場公告確認。</p>
+        </div>
+        <div class="city-steps">
+          <section class="city-step">
+            <div class="city-step-head"><span class="city-period">景點清單</span><h3>彰化市區與八卦山</h3></div>
+            <div class="city-picks" aria-label="彰化景點清單">
+              ${ATTRACTIONS.map(place => `
+                <article class="city-pick">
+                  <h4>${place.name}</h4>
+                  <dl class="facts">
+                    <div class="fact"><dt>類型</dt><dd>${place.category}</dd></div>
+                    <div class="fact"><dt>景點資訊</dt><dd>${place.info}</dd></div>
+                  </dl>
+                  <div class="city-links">
+                    <a class="map-link" href="${mapUrl(place.mapQuery)}" target="_blank" rel="noopener noreferrer">Google Maps</a>
+                    ${place.source ? `<a class="map-link" href="${place.source}" target="_blank" rel="noopener noreferrer">資料來源</a>` : ""}
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
     function renderStay() {
       stayView.innerHTML = `
         <div class="view-head">
@@ -2557,6 +2618,7 @@
       const isDay = Object.prototype.hasOwnProperty.call(DAYS, state.tab);
       dayView.hidden = !isDay;
       cityView.hidden = state.tab !== "city";
+      sightsView.hidden = state.tab !== "sights";
       lukangView.hidden = state.tab !== "lukang";
       stayView.hidden = state.tab !== "stay";
 
@@ -2565,6 +2627,8 @@
         renderEntries();
       } else if (state.tab === "city") {
         renderCity();
+      } else if (state.tab === "sights") {
+        renderAttractions();
       } else if (state.tab === "lukang") {
         renderLukang();
       } else {
