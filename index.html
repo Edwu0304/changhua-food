@@ -384,6 +384,32 @@
     .budget .total td { background: #fbf2e3; color: var(--brick); font-weight: 900; }
     .transit-table { min-width: 600px; }
     .transit-table td:nth-child(3) { white-space: nowrap; }
+    .itinerary-table { min-width: 980px; table-layout: fixed; }
+    .itinerary-table th:nth-child(1) { width: 15%; }
+    .itinerary-table th:nth-child(2) { width: 16%; }
+    .itinerary-table th:nth-child(3) { width: 22%; }
+    .itinerary-table th:nth-child(4) { width: 19%; }
+    .itinerary-table th:nth-child(5) { width: 28%; }
+    .itinerary-table td { vertical-align: top; line-height: 1.65; }
+    .itinerary-table td:first-child { color: var(--ink); font-weight: 800; }
+    .itinerary-table td:last-child { color: var(--ink-2); font-weight: 400; }
+    .itinerary-table .day-1 td { background: #fff8df; }
+    .itinerary-table .day-2 td { background: #fff0ef; }
+    .itinerary-table .day-3 td { background: #edf5e9; }
+    .trip-day-date, .trip-time-note, .trip-kind { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .trip-time { display: block; white-space: nowrap; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .trip-title { display: block; margin-top: 2px; font-weight: 800; }
+    .trip-place-list { display: grid; gap: 5px; }
+    .trip-place-list span { display: block; }
+    .trip-note { line-height: 1.7; }
+    .trip-details { margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .trip-details summary { cursor: pointer; color: var(--brick); font-weight: 800; }
+    .trip-facts { display: grid; gap: 6px; margin: 8px 0 0; }
+    .trip-facts div { display: grid; gap: 2px; }
+    .trip-facts dt { font-weight: 800; }
+    .trip-facts dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+    .trip-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .trip-links .map-link { min-height: 28px; padding-inline: 8px; font-size: 10.5px; }
     .notes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
     .notes li { position: relative; padding: 11px 14px 11px 34px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink-2); font-size: 13px; line-height: 1.7; }
     .notes li::before { content: ""; position: absolute; left: 14px; top: 18px; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
@@ -432,6 +458,16 @@
       .transit-table td::before { content: attr(data-label); color: var(--muted); font-size: 11px; font-weight: 800; }
       .transit-table td:first-child { color: var(--ink); font-weight: 800; }
       .transit-table td:nth-child(3) { white-space: normal; }
+      .itinerary-table { min-width: 0; }
+      .itinerary-table thead { display: none; }
+      .itinerary-table, .itinerary-table tbody, .itinerary-table tr, .itinerary-table td { display: block; width: 100%; }
+      .itinerary-table tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+      .itinerary-table tr:last-child { border-bottom: 0; }
+      .itinerary-table td { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 2px 8px; padding: 6px 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
+      .itinerary-table td::before { content: attr(data-label); color: var(--muted); font-size: 11px; font-weight: 800; }
+      .itinerary-table td > * { grid-column: 2; }
+      .itinerary-table td:first-child { color: var(--ink); font-weight: 800; }
+      .trip-time { white-space: normal; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -574,6 +610,7 @@
         <p>換個地點或小吃名稱試試，例如「孔廟」、「肉圓」或「鹿港」。</p>
       </div>
     </section>
+    <section id="trip-table-view" aria-label="三天行程表" hidden></section>
     <section id="city-view" aria-label="彰化市區美食" hidden></section>
     <section id="sights-view" aria-label="彰化景點" hidden></section>
     <section id="lukang-view" aria-label="鹿港美食" hidden></section>
@@ -592,6 +629,7 @@
       { id: "1", label: "第 1 天" },
       { id: "2", label: "第 2 天" },
       { id: "3", label: "第 3 天" },
+      { id: "table", label: "三天行程表" },
       { id: "city", label: "彰化市區美食" },
       { id: "sights", label: "彰化景點" },
       { id: "lukang", label: "鹿港美食" },
@@ -2381,6 +2419,7 @@
 
     const tabsEl = document.querySelector("#tabs");
     const dayView = document.querySelector("#day-view");
+    const tripTableView = document.querySelector("#trip-table-view");
     const cityView = document.querySelector("#city-view");
     const sightsView = document.querySelector("#sights-view");
     const lukangView = document.querySelector("#lukang-view");
@@ -2613,10 +2652,50 @@
       `;
     }
 
+    function renderItineraryTable() {
+      const rows = ["1", "2", "3"].map(dayId => {
+        const day = DAYS[dayId];
+        const dayDate = day.kicker.replace(/^DAY\s+\d+\s*·\s*/, "");
+        return day.stops.map(stop => {
+          const fields = stop.fields.map(field => Array.isArray(field) ? field : [field.label, field.value]);
+          const placeFields = fields.filter(([label]) => /(地址|地點|位置|路段|路線|起點|終點|班次|交通|車程|距離|出發站|抵達站)/.test(label));
+          const places = placeFields.length
+            ? placeFields.map(([label, value]) => `<span><strong>${label}：</strong>${value}</span>`).join("")
+            : `<span>詳情請見行程備註或每日頁面</span>`;
+          const facts = fields.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("");
+          const mapLinks = (stop.maps || []).map(item => `<a class="map-link" href="${mapUrl(item.query)}" target="_blank" rel="noopener noreferrer">${item.label}</a>`).join("");
+          const sourceLink = stop.source ? `<a class="map-link" href="${stop.source}" target="_blank" rel="noopener noreferrer">資料來源</a>` : "";
+          const videoLinks = (stop.videoRefs || []).map(videoTimestampLink).join("");
+          return `<tr class="day-${dayId}">
+            <td data-label="天次／日期"><strong>第 ${dayId} 天</strong><span class="trip-day-date">${dayDate}</span></td>
+            <td data-label="時間／停留"><span class="trip-time">${stop.time}</span><span class="trip-time-note">${stop.stay}</span></td>
+            <td data-label="路線／行程"><span class="trip-kind">${stop.kind}</span><strong class="trip-title">${stop.title}</strong><div class="trip-links">${mapLinks}</div></td>
+            <td data-label="地點／交通"><div class="trip-place-list">${places}</div></td>
+            <td data-label="備註／詳情"><div class="trip-note">${stop.note}</div>${fields.length ? `<details class="trip-details"><summary>展開 ${fields.length} 項行程資料</summary><dl class="trip-facts">${facts}</dl></details>` : ""}<div class="trip-links">${sourceLink}${videoLinks}</div></td>
+          </tr>`;
+        }).join("");
+      }).join("");
+
+      tripTableView.innerHTML = `
+        <div class="view-head">
+          <p class="view-kicker">CHANGHUA · 3-DAY ITINERARY</p>
+          <h2>三天行程表</h2>
+          <p>參照花東縱谷行程表的日次、時間、路線、地點與備註欄位整理；以原有三日行程資料呈現。里程未列入，避免提供未核實數字；詳細地址、班次與提醒可在每列展開。</p>
+        </div>
+        <div class="table-wrap" role="region" aria-label="三天行程表">
+          <table class="budget itinerary-table">
+            <thead><tr><th>天次／日期</th><th>時間／停留</th><th>路線／行程</th><th>地點／交通</th><th>備註／詳情</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function render() {
       renderTabs();
       const isDay = Object.prototype.hasOwnProperty.call(DAYS, state.tab);
       dayView.hidden = !isDay;
+      tripTableView.hidden = state.tab !== "table";
       cityView.hidden = state.tab !== "city";
       sightsView.hidden = state.tab !== "sights";
       lukangView.hidden = state.tab !== "lukang";
@@ -2631,6 +2710,8 @@
         renderAttractions();
       } else if (state.tab === "lukang") {
         renderLukang();
+      } else if (state.tab === "table") {
+        renderItineraryTable();
       } else {
         renderStay();
       }
